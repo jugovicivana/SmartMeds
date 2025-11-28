@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.3.final using JasperReports Library version 6.21.3-4a3078d20785ebe464f18037d738d12fc98c13cf  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="SmartMedsTamara" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="4eedbb89-b4f6-4469-9ab6-f642a1688cf7">
+	<property name="template.engine" value="tabular_template"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="SMDataAdapter.jrdax"/>
+	<style name="Title" forecolor="#FFFFFF" fontName="Times New Roman" fontSize="50" isBold="false"/>
+	<style name="SubTitle" forecolor="#CCCCCC" fontName="Times New Roman" fontSize="18" isBold="false"/>
+	<style name="Column header" forecolor="#666666" fontName="Times New Roman" fontSize="14" isBold="true"/>
+	<style name="Detail" mode="Transparent" fontName="Times New Roman" pdfFontName="Times-Roman"/>
+	<style name="Row" mode="Transparent" fontName="Times New Roman" pdfFontName="Times-Roman">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+			<style mode="Opaque" backcolor="#F0EFEF"/>
+		</conditionalStyle>
+	</style>
+	<style name="Table">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+			<topPen lineWidth="1.0" lineColor="#000000"/>
+			<leftPen lineWidth="1.0" lineColor="#000000"/>
+			<bottomPen lineWidth="1.0" lineColor="#000000"/>
+			<rightPen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_TH" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_CH" mode="Opaque" backcolor="#000000">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+			<style backcolor="#D8D8D8"/>
+		</conditionalStyle>
+	</style>
+	<subDataset name="tableDataset" uuid="0b988156-bb4c-44ee-ae19-9a6bf45d4db0">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.jrdax"/>
+		<queryString language="SQL">
+			<![CDATA[SELECT [Organizaciona jedinica].Oznaka AS Identifikator,[Organizaciona jedinica].[Oznaka drzave], [Poslovni sistem].Naziv AS [Poslovni sistem],[Tip organizacione jedinice].Naziv AS Tip,  [Naseljeno mjesto].[Naziv mjesta]
+	AS [Sjedište organizacione jedinice], [Organizaciona jedinica].Naziv, [Organizaciona jedinica].Adresa, [Organizaciona jedinica].Telefon, [Organizaciona jedinica].email 
+	FROM [Organizaciona jedinica]
+	JOIN [Tip organizacione jedinice] ON [Organizaciona jedinica].[Tip organizacione jedinice]=[Tip organizacione jedinice].Oznaka
+	JOIN [Poslovni sistem] ON [Organizaciona jedinica].[Identifikator poslovnog sistema]=[Poslovni sistem].Identifikator
+	JOIN [Naseljeno mjesto] ON [Organizaciona jedinica].[Sjedište organizacione jedinice]=[Naseljeno mjesto].Oznaka]]>
+		</queryString>
+		<field name="Identifikator" class="java.math.BigDecimal">
+			<property name="com.jaspersoft.studio.field.name" value="Identifikator"/>
+			<property name="com.jaspersoft.studio.field.label" value="Identifikator"/>
+		</field>
+		<field name="Oznaka drzave" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="Oznaka drzave"/>
+			<property name="com.jaspersoft.studio.field.label" value="Oznaka drzave"/>
+		</field>
+		<field name="Poslovni sistem" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="Poslovni sistem"/>
+			<property name="com.jaspersoft.studio.field.label" value="Poslovni sistem"/>
+		</field>
+		<field name="Tip" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="Tip"/>
+			<property name="com.jaspersoft.studio.field.label" value="Tip"/>
+		</field>
+		<field name="Sjedište organizacione jedinice" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="Sjedište organizacione jedinice"/>
+			<property name="com.jaspersoft.studio.field.label" value="Sjedište organizacione jedinice"/>
+		</field>
+		<field name="Naziv" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="Naziv"/>
+			<property name="com.jaspersoft.studio.field.label" value="Naziv"/>
+		</field>
+		<field name="Adresa" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="Adresa"/>
+			<property name="com.jaspersoft.studio.field.label" value="Adresa"/>
+		</field>
+		<field name="Telefon" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="Telefon"/>
+			<property name="com.jaspersoft.studio.field.label" value="Telefon"/>
+		</field>
+		<field name="email" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="email"/>
+			<property name="com.jaspersoft.studio.field.label" value="email"/>
+		</field>
+	</subDataset>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<title>
+		<band height="317" splitType="Stretch">
+			<frame>
+				<reportElement mode="Opaque" x="0" y="0" width="451" height="95" backcolor="#000000" uuid="17682764-df02-4019-b2d7-8e75ca15e0ac"/>
+				<staticText>
+					<reportElement style="Title" x="0" y="0" width="370" height="66" uuid="11ac3f46-a024-4077-8b0f-d70faad0f27d"/>
+					<textElement>
+						<font isBold="false"/>
+					</textElement>
+					<text><![CDATA[Smart Meds]]></text>
+				</staticText>
+				<staticText>
+					<reportElement style="SubTitle" x="157" y="66" width="249" height="29" uuid="d3ca5a61-0a5a-4fbe-abda-ede840dea154"/>
+					<textElement>
+						<font size="22" isBold="false"/>
+					</textElement>
+					<text><![CDATA[Organizacione jedinice]]></text>
+				</staticText>
+			</frame>
+			<frame>
+				<reportElement mode="Opaque" x="0" y="100" width="451" height="32" forecolor="#000000" backcolor="#CC0000" uuid="7366c5da-9f57-4203-9be5-2771f0645269"/>
+			</frame>
+			<componentElement>
+				<reportElement x="-4" y="140" width="544" height="176" uuid="d3d768d6-5fa8-48ac-8116-906686ecc68d">
+					<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+					<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+					<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+				</reportElement>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="tableDataset" uuid="92508a45-be45-4379-a096-08d79d42d94a">
+						<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					</datasetRun>
+					<jr:column width="61" uuid="cd08689f-954d-4379-8f7e-3732ae2fe6b1">
+						<jr:tableHeader style="Table_TH" height="30"/>
+						<jr:tableFooter style="Table_TH" height="30"/>
+						<jr:columnHeader style="Table_CH" height="30">
+							<staticText>
+								<reportElement key="" style="Column header" x="0" y="0" width="61" height="30" forecolor="#FFFFFF" uuid="1ae28d6d-d33a-4829-a5ee-f1551050f5bb"/>
+								<box leftPadding="2"/>
+								<textElement>
+									<font fontName="Times New Roman" size="12" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Identifikator]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="Table_CH" height="30"/>
+						<jr:detailCell style="Table_TD" height="30">
+							<textField>
+								<reportElement style="Detail" x="0" y="0" width="61" height="30" uuid="1964d8e6-5a4e-462a-b101-c76fac676d38"/>
+								<box leftPadding="2"/>
+								<textElement>
+									<font fontName="Times New Roman" size="12"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{Identifikator}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="61" uuid="9e82ab63-a90b-4226-a4bd-a7ae621ffa3b">
+						<jr:tableHeader style="Table_TH" height="30"/>
+						<jr:tableFooter style="Table_TH" height="30"/>
+						<jr:columnHeader style="Table_CH" height="30">
+							<staticText>
+								<reportElement key="" style="Column header" x="0" y="0" width="61" height="30" forecolor="#FFFFFF" uuid="9c9e2bd5-d51a-444b-b0c9-de92f2987468"/>
+								<box leftPadding="2"/>
+								<textElement>
+									<font fontName="Times New Roman" size="12" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Oznaka drzave]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="Table_CH" height="30"/>
+						<jr:detailCell style="Table_TD" height="30">
+							<textField>
+								<reportElement style="Detail" x="0" y="0" width="61" height="30" uuid="d5f5c0dc-2c6f-4574-aed7-4ba6042aeb99"/>
+								<box leftPadding="2"/>
+								<textElement>
+									<font fontName="Times New Roman" size="12"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{Oznaka drzave}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="61" uuid="0f837b3e-b459-43d0-9d94-803f3a9149d4">
+						<jr:tableHeader style="Table_TH" height="30"/>
+						<jr:tableFooter style="Table_TH" height="30"/>
+						<jr:columnHeader style="Table_CH" height="30">
+							<staticText>
+								<reportElement key="" style="Column header" x="0" y="0" width="61" height="30" forecolor="#FFFFFF" uuid="0d58f5ae-e3a7-490a-9124-7bd64475370b"/>
+								<box leftPadding="2"/>
+								<textElement>
+									<font fontName="Times New Roman" size="12" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Poslovni sistem]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="Table_CH" height="30"/>
+						<jr:detailCell style="Table_TD" height="30">
+							<textField>
+								<reportElement style="Detail" x="0" y="0" width="61" height="30" uuid="b287b416-9dc9-42bb-b8c8-99f9f65f8c86"/>
+								<box leftPadding="2"/>
+								<textElement>
+									<font fontName="Times New Roman" size="12"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{Poslovni sistem}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="61" uuid="c2e00b35-2591-4fc1-8644-7f241ed32619">
+						<jr:tableHeader style="Table_TH" height="30"/>
+						<jr:tableFooter style="Table_TH" height="30"/>
+						<jr:columnHeader style="Table_CH" height="30">
+							<staticText>
+								<reportElement key="" style="Column header" x="0" y="0" width="61" height="30" forecolor="#FFFFFF" uuid="9734dbcc-e5b7-4584-bb9b-acb6135f4392"/>
+								<box leftPadding="2"/>
+								<textElement>
+									<font fontName="Times New Roman" size="12" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Tip]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="Table_CH" height="30"/>
+						<jr:detailCell style="Table_TD" height="30">
+							<textField>
+								<reportElement style="Detail" x="0" y="0" width="61" height="30" uuid="709789f0-a67b-4503-bcf9-a8ad9eded8e5"/>
+								<box leftPadding="2"/>
+								<textElement>
+									<font fontName="Times New Roman" size="12"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{Tip}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="61" uuid="aef90946-6373-48ca-b12e-a9ffb5283256">
+						<jr:tableHeader style="Table_TH" height="30"/>
+						<jr:tableFooter style="Table_TH" height="30"/>
+						<jr:columnHeader style="Table_CH" height="30">
+							<staticText>
+								<reportElement key="" style="Column header" x="0" y="0" width="61" height="30" forecolor="#FFFFFF" uuid="a317ad1e-3774-4932-9bc4-64bcdeca254b"/>
+								<box leftPadding="2"/>
+								<textElement>
+									<font fontName="Times New Roman" size="12" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Sjedište organizacione jedinice]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="Table_CH" height="30"/>
+						<jr:detailCell style="Table_TD" height="30">
+							<textField>
+								<reportElement style="Detail" x="0" y="0" width="61" height="30" uuid="113a21ee-6955-4d8e-80ca-d23f371e3906"/>
+								<box leftPadding="2"/>
+								<textElement>
+									<font fontName="Times New Roman" size="12"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{Sjedište organizacione jedinice}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="61" uuid="ba568f56-fed9-4e60-9e06-104c483e3992">
+						<jr:tableHeader style="Table_TH" height="30"/>
+						<jr:tableFooter style="Table_TH" height="30"/>
+						<jr:columnHeader style="Table_CH" height="30">
+							<staticText>
+								<reportElement key="" style="Column header" x="0" y="0" width="61" height="30" forecolor="#FFFFFF" uuid="5069b3b9-a800-4623-95bd-dfbe7f92e832"/>
+								<box leftPadding="2"/>
+								<textElement>
+									<font fontName="Times New Roman" size="12" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Naziv]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="Table_CH" height="30"/>
+						<jr:detailCell style="Table_TD" height="30">
+							<textField>
+								<reportElement style="Detail" x="0" y="0" width="61" height="30" uuid="421e09e3-06a5-4fc2-864a-38ecf061fc24"/>
+								<box leftPadding="2"/>
+								<textElement>
+									<font fontName="Times New Roman" size="12"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{Naziv}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="61" uuid="677c16be-b874-4bfe-a1ac-5a271a42ffe3">
+						<jr:tableHeader style="Table_TH" height="30"/>
+						<jr:tableFooter style="Table_TH" height="30"/>
+						<jr:columnHeader style="Table_CH" height="30">
+							<staticText>
+								<reportElement key="" style="Column header" x="0" y="0" width="61" height="30" forecolor="#FFFFFF" uuid="0046b90c-082e-4c8c-b4b5-2bf0845164fb"/>
+								<box leftPadding="2"/>
+								<textElement>
+									<font fontName="Times New Roman" size="12" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Adresa]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="Table_CH" height="30"/>
+						<jr:detailCell style="Table_TD" height="30">
+							<textField>
+								<reportElement style="Detail" x="0" y="0" width="61" height="30" uuid="2c0dfb0e-77da-4718-be82-e83572778528"/>
+								<box leftPadding="2"/>
+								<textElement>
+									<font fontName="Times New Roman" size="12"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{Adresa}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="61" uuid="61d9c999-e929-4aa5-9065-d2ba409a488d">
+						<jr:tableHeader style="Table_TH" height="30"/>
+						<jr:tableFooter style="Table_TH" height="30"/>
+						<jr:columnHeader style="Table_CH" height="30">
+							<staticText>
+								<reportElement key="" style="Column header" x="0" y="0" width="61" height="30" forecolor="#FFFFFF" uuid="9972cf12-5b11-4310-8099-81e8594baaf3"/>
+								<box leftPadding="2"/>
+								<textElement>
+									<font fontName="Times New Roman" size="12" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Telefon]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="Table_CH" height="30"/>
+						<jr:detailCell style="Table_TD" height="30">
+							<textField>
+								<reportElement style="Detail" x="0" y="0" width="61" height="30" uuid="91cc41dc-26f8-48ff-8aff-4ee3f8ab79b9"/>
+								<box leftPadding="2"/>
+								<textElement>
+									<font fontName="Times New Roman" size="12"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{Telefon}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="61" uuid="3f075fb3-02d4-4645-b266-62ff597f4416">
+						<jr:tableHeader style="Table_TH" height="30"/>
+						<jr:tableFooter style="Table_TH" height="30"/>
+						<jr:columnHeader style="Table_CH" height="30">
+							<staticText>
+								<reportElement key="" style="Column header" x="0" y="0" width="61" height="30" forecolor="#FFFFFF" uuid="b5333ba4-5042-4444-8c03-dffc40b0960e"/>
+								<box leftPadding="2"/>
+								<textElement>
+									<font fontName="Times New Roman" size="12" isBold="true"/>
+								</textElement>
+								<text><![CDATA[email]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="Table_CH" height="30"/>
+						<jr:detailCell style="Table_TD" height="30">
+							<textField>
+								<reportElement style="Detail" x="0" y="0" width="61" height="30" uuid="45cdf7fb-5050-4867-b376-501051b32fad"/>
+								<box leftPadding="2"/>
+								<textElement>
+									<font fontName="Times New Roman" size="12"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{email}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+				</jr:table>
+			</componentElement>
+			<image>
+				<reportElement x="454" y="0" width="101" height="132" uuid="e74c0aea-0283-4cdb-80eb-30e7c8ad619e"/>
+				<imageExpression><![CDATA["reportimages/logo.png"]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<pageFooter>
+		<band height="25" splitType="Stretch">
+			<frame>
+				<reportElement mode="Opaque" x="0" y="1" width="555" height="24" forecolor="#D0B48E" backcolor="#000000" uuid="2857bbc0-51d5-4ed7-b542-cefaeb4bdc36"/>
+				<textField evaluationTime="Report">
+					<reportElement style="Column header" x="511" y="-21" width="40" height="20" forecolor="#FF0522" uuid="d3ed7bc6-6ef6-4e83-9691-406b1a607921"/>
+					<textElement verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement style="Column header" x="432" y="-21" width="80" height="20" forecolor="#FA0515" uuid="87edde92-ff3c-4380-9545-f2a0dfda283a"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{PAGE_NUMBER}+" / "]]></textFieldExpression>
+				</textField>
+				<textField pattern="EEEEE dd MMMMM yyyy">
+					<reportElement style="Column header" x="2" y="1" width="197" height="20" forecolor="#FFFFFF" uuid="09939741-c641-46e1-9582-e814af1b519c"/>
+					<textElement verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[new java.text.SimpleDateFormat("dd.MM.yyyy. HH:mm:ss").format(new java.util.Date())]]></textFieldExpression>
+				</textField>
+			</frame>
+		</band>
+	</pageFooter>
+</jasperReport>

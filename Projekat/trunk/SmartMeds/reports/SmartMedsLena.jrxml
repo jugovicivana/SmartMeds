@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.3.final using JasperReports Library version 6.21.3-4a3078d20785ebe464f18037d738d12fc98c13cf  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="SmartMedsLena" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="0" uuid="e9bb1a27-f975-4aa4-98f9-75524c5daafa">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="472"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="528"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="SMDataAdapter.jrdax"/>
+	<style name="Title" fontName="Arial" fontSize="26" isBold="true"/>
+	<style name="SubTitle" forecolor="#666666" fontName="Arial" fontSize="18"/>
+	<style name="Column header" forecolor="#FFFFFF" fontName="Arial" fontSize="12" isBold="true"/>
+	<style name="Detail" fontName="Arial" fontSize="12"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT [Lijek u centralnom skladištu].Identifikator, [Lijek].Naziv 
+AS [Naziv lijeka],[Poslovni sistem].Naziv AS [Poslovni sistem],
+ [Organizaciona jedinica].Naziv AS [Organizaciona jedinica], 
+ [Lijek u centralnom skladištu].Kolicina,
+[Lijek u centralnom skladištu].Od,[Lijek u centralnom skladištu].Do 
+ FROM [Lijek u centralnom skladištu] 
+JOIN   [Lijek]	ON [Lijek u centralnom skladištu].[Identifikator lijeka] = Lijek.Identifikator
+JOIN   [Organizaciona jedinica] ON [Lijek u centralnom skladištu].[Identifikator organizacione jedinice] = [Organizaciona jedinica].Oznaka
+JOIN   [Poslovni sistem]	 ON [Lijek u centralnom skladištu].[Identifikator poslovnog sistema] = [Poslovni sistem].Identifikator]]>
+	</queryString>
+	<field name="Identifikator" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="Identifikator"/>
+		<property name="com.jaspersoft.studio.field.label" value="Identifikator"/>
+	</field>
+	<field name="Naziv lijeka" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Naziv lijeka"/>
+		<property name="com.jaspersoft.studio.field.label" value="Naziv lijeka"/>
+	</field>
+	<field name="Poslovni sistem" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Poslovni sistem"/>
+		<property name="com.jaspersoft.studio.field.label" value="Poslovni sistem"/>
+	</field>
+	<field name="Organizaciona jedinica" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Organizaciona jedinica"/>
+		<property name="com.jaspersoft.studio.field.label" value="Organizaciona jedinica"/>
+	</field>
+	<field name="Kolicina" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="Kolicina"/>
+		<property name="com.jaspersoft.studio.field.label" value="Kolicina"/>
+	</field>
+	<field name="Od" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="Od"/>
+		<property name="com.jaspersoft.studio.field.label" value="Od"/>
+	</field>
+	<field name="Do" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="Do"/>
+		<property name="com.jaspersoft.studio.field.label" value="Do"/>
+	</field>
+	<sortField name="Poslovni sistem" order="Descending"/>
+	<sortField name="Organizaciona jedinica" order="Descending"/>
+	<sortField name="Identifikator" order="Descending"/>
+	<sortField name="Naziv lijeka" order="Descending"/>
+	<sortField name="Kolicina" order="Descending"/>
+	<sortField name="Od" order="Descending"/>
+	<sortField name="Do" order="Descending"/>
+	<group name="Group1">
+		<groupExpression><![CDATA[$F{Poslovni sistem}]]></groupExpression>
+		<groupHeader>
+			<band height="40">
+				<rectangle>
+					<reportElement mode="Opaque" x="97" y="13" width="36" height="24" forecolor="#CCCCCC" backcolor="#325925" uuid="a60f080a-41ef-421c-93cf-34257c2e2b0a"/>
+				</rectangle>
+				<textField>
+					<reportElement style="SubTitle" x="140" y="15" width="456" height="20" uuid="4abefbae-0e28-4a03-a7e7-7b8c42708a17"/>
+					<textElement>
+						<font size="16" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{Organizaciona jedinica}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="202">
+				<frame>
+					<reportElement mode="Opaque" x="405" y="0" width="150" height="30" forecolor="#CCCCCC" backcolor="#CCCCCC" uuid="8dc6af22-fec6-467d-8eaf-f215f6a6684e"/>
+				</frame>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="Group2">
+		<groupExpression><![CDATA[$F{Organizaciona jedinica}]]></groupExpression>
+		<groupHeader>
+			<band height="63">
+				<staticText>
+					<reportElement x="22" y="0" width="100" height="63" forecolor="#184722" uuid="d708af0d-ce08-4d64-8291-d86c9722ecb8">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c2af0007-faae-429d-9dfc-07b676d277f9"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle">
+						<font size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Identifikator]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="118" y="0" width="100" height="63" forecolor="#184722" uuid="fcd8ee42-5c71-4d9e-8928-69dd19e9a116">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="ceffbe46-b4da-4e17-914c-57b86433cf89"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle">
+						<font size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Naziv lijeka]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="228" y="0" width="84" height="63" forecolor="#184722" uuid="499f5a4e-9b1e-470b-9d52-e68027b08462">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c1f09201-c77a-4924-8030-01c37cb6406e"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle">
+						<font size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Kolicina]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="355" y="0" width="79" height="63" forecolor="#184722" uuid="548f3d8c-7347-4a6c-b431-733990769952">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b297b151-5d12-4897-868d-f3034b6403f5"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle">
+						<font size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Od]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="477" y="0" width="69" height="63" forecolor="#184722" uuid="edbf9977-2958-42a9-af88-12d8446d0c7a">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="bc6ff265-bab8-4e4a-bdd0-55364a8e2c9b"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle">
+						<font size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Do]]></text>
+				</staticText>
+			</band>
+		</groupHeader>
+	</group>
+	<group name="Identifikator">
+		<groupExpression><![CDATA[$F{Identifikator}]]></groupExpression>
+	</group>
+	<group name="Naziv lijeka">
+		<groupExpression><![CDATA[$F{Naziv lijeka}]]></groupExpression>
+	</group>
+	<group name="Kolicina">
+		<groupExpression><![CDATA[$F{Kolicina}]]></groupExpression>
+	</group>
+	<group name="Od">
+		<groupExpression><![CDATA[$F{Od}]]></groupExpression>
+	</group>
+	<group name="Do">
+		<groupExpression><![CDATA[$F{Do}]]></groupExpression>
+	</group>
+	<background>
+		<band height="822" splitType="Stretch">
+			<frame>
+				<reportElement mode="Opaque" x="-20" y="740" width="90" height="82" forecolor="#666666" backcolor="#325925" uuid="58048a65-569d-454e-b6dd-f3bb46c94ee3"/>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textField isBlankWhenNull="true">
+					<reportElement style="Column header" x="29" y="20" width="30" height="30" forecolor="#000000" uuid="0f40ce36-78f2-49e5-adf5-8855d6516e74"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="22" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+				</textField>
+				<textField evaluationTime="Report">
+					<reportElement style="Column header" x="26" y="54" width="36" height="28" forecolor="#000000" uuid="e06a687c-0f3f-4451-a45e-f88c505ba589"/>
+					<box leftPadding="4" rightPadding="4"/>
+					<textElement textAlignment="Center">
+						<font size="16" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+				</textField>
+				<line>
+					<reportElement mode="Transparent" x="34" y="50" width="20" height="1" uuid="ab96a4b0-8a0d-4ae2-8695-16868926ec2b"/>
+				</line>
+			</frame>
+		</band>
+	</background>
+	<title>
+		<band height="152" splitType="Stretch">
+			<staticText>
+				<reportElement style="Title" x="0" y="0" width="555" height="115" forecolor="#1F1E2B" uuid="524767a9-e7e5-4041-9b08-5a7210b38e22"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="54" isBold="false"/>
+				</textElement>
+				<text><![CDATA[SmartMeds]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="SubTitle" x="210" y="115" width="345" height="37" forecolor="#3A5E4A" uuid="bd605e96-6228-492c-9dd6-f33258081a5a"/>
+				<textElement textAlignment="Right">
+					<font size="26"/>
+				</textElement>
+				<text><![CDATA[Lijek u centralnom skladištu]]></text>
+			</staticText>
+			<image>
+				<reportElement x="10" y="32" width="101" height="95" uuid="17a85eca-1e93-413a-b722-48d6f4dea214"/>
+				<imageExpression><![CDATA["icons/logo.png"]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="46" splitType="Stretch">
+			<frame>
+				<reportElement style="SubTitle" mode="Opaque" x="97" y="5" width="458" height="20" forecolor="#1E4A0F" backcolor="#0C3619" uuid="eb0fefed-b830-492b-a0c9-ec23411537a7"/>
+			</frame>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="69" splitType="Stretch">
+			<frame>
+				<reportElement x="84" y="2" width="471" height="40" uuid="5d75be3e-ea39-4b96-baf8-b49497315044"/>
+				<line>
+					<reportElement positionType="FixRelativeToBottom" x="-62" y="27" width="532" height="1" uuid="2b97af27-2a1e-491f-a0f4-b2549a3510ee"/>
+					<graphicElement>
+						<pen lineWidth="0.5" lineColor="#999999"/>
+					</graphicElement>
+				</line>
+				<textField>
+					<reportElement x="-35" y="0" width="66" height="40" forecolor="#2A4D29" uuid="f26aa14f-8c4e-4431-92ba-af0cf0f29cee">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c2af0007-faae-429d-9dfc-07b676d277f9"/>
+					</reportElement>
+					<textElement>
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{Identifikator}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="43" y="0" width="90" height="40" uuid="5782fffb-7c02-4630-9a1d-0293a48d1562">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="ceffbe46-b4da-4e17-914c-57b86433cf89"/>
+					</reportElement>
+					<textFieldExpression><![CDATA[$F{Naziv lijeka}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="158" y="0" width="80" height="40" uuid="c7d60a5c-89e9-4a01-9888-37631564b925">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c1f09201-c77a-4924-8030-01c37cb6406e"/>
+					</reportElement>
+					<textFieldExpression><![CDATA[$F{Kolicina}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="240" y="0" width="96" height="40" uuid="62f0b633-1cea-4e38-aed2-fc8a57aabf40">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b297b151-5d12-4897-868d-f3034b6403f5"/>
+					</reportElement>
+					<textFieldExpression><![CDATA[new java.text.SimpleDateFormat("dd.MM.yyyy HH:mm:ss").format($F{Od})]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="366" y="0" width="95" height="40" uuid="51a00d5a-1a3a-4a34-a370-a5ecefdbd71e">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="bc6ff265-bab8-4e4a-bdd0-55364a8e2c9b"/>
+					</reportElement>
+					<textFieldExpression><![CDATA[$F{Do}!= null ? new java.text.SimpleDateFormat("dd.MM.yyyy. HH:mm:ss").format($F{Do}) : ""]]></textFieldExpression>
+				</textField>
+			</frame>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="229" splitType="Stretch">
+			<textField pattern="EEEEE dd MMMMM yyyy">
+				<reportElement style="Column header" x="424" y="170" width="131" height="20" forecolor="#000000" uuid="f8570c2f-4404-4725-885a-4eb3c26abb4a"/>
+				<textElement textAlignment="Right">
+					<font size="12" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.SimpleDateFormat("dd.MM.yyyy. HH:mm:ss").format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

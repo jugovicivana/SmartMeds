@@ -1,0 +1,1188 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<database xmlns="http://www.example.org/xml-db" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Konceptualni model sistema" xsi:schemaLocation="http://www.example.org/xml-db xml-db.xsd">
+	<connection address="78.28.157.8" database="PIS2023" database_type="MsSQL" password="EtfPIS2023G15497" port="1435" schema="pisg1" username="EtfPIS2023G1" />
+	<package name="Administracija korisnika" accessLevel="5">
+		<table code="Korisnički nalog" name="Korisnički nalozi" admin="true" central="false" poslovnica="false" apotekar="false">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Oznaka drzave" group="0" name="Oznaka drzave" nullable="false" primary="false" foreign="true" size="3" type="char(3)">
+				<references refColumn="Oznaka drzave" refTable="Registar zaposlenih" />
+				<references refColumn="Oznaka drzave" refTable="Poslovni sistem" />
+			</column>
+			<column code="Poslovni sistem" group="0" name="Poslovni sistem" nullable="false" primary="false" foreign="true" size="" type="bigint">
+				<references refColumn="Poslovni sistem" refTable="Registar zaposlenih" />
+				<references refColumn="Identifikator" refTable="Poslovni sistem" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Poslovni sistem</reftable>
+			</column>
+			<column code="User ID" group="0" name="User ID" nullable="false" primary="true" foreign="false" size="30" type="varchar(30)" />
+			<column code="Zaposleni" group="0" name="Zaposleni" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Redni broj evidencije" refTable="Registar zaposlenih" />
+				<refcolumn>Redni broj evidencije</refcolumn>
+				<reftable>Registar zaposlenih</reftable>
+			</column>
+			<column code="Username" group="0" name="Username" nullable="false" primary="false" foreign="false" size="15" type="varchar(15)" />
+			<column code="Password" group="0" name="Password" nullable="true" primary="false" foreign="false" size="256" type="varchar(256)" />
+			<column code="Datum registracije" group="0" name="Datum registracije" nullable="false" primary="false" foreign="false" size="" type="datetime" />
+			<column code="Aktivan" group="0" name="Aktivan" nullable="false" primary="false" foreign="false" size="" type="bit" />
+			<crud>
+				<create>{call udsp_CreateKorisnickiNalog(?,?,?,?,?,?,?,?,?)}</create>
+				<retrieve>{call udsp_RetrieveKorisnickinalog()}</retrieve>
+				<update>{call udsp_UpdateKorisnickiNalog(?,?,?,?,?,?,?,?)}</update>
+				<delete>{call udsp_DeleteKorisnickinalog(?)}</delete>
+			</crud>
+		</table>
+		
+		<table code="Pripada roli" name="Role korisnika" admin="true" central="false" poslovnica="false" apotekar="false">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Oznaka drzave" group="0" name="Oznaka drzave" nullable="false" primary="false" foreign="true" size="3" type="char(3)">
+				<references refColumn="Oznaka drzave" refTable="Rola" />
+				<references refColumn="Oznaka drzave" refTable="Korisnički nalog" />
+			</column>
+			<column code="Poslovni sistem" group="0" name="Poslovni sistem" nullable="false" primary="false" foreign="true" size="" type="bigint">
+				<references refColumn="Poslovni sistem" refTable="Rola" />
+				<references refColumn="Poslovni sistem" refTable="Korisnički nalog" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Poslovni sistem</reftable>
+			</column>
+			<column code="Oznaka role" group="0" name="Oznaka role" nullable="false" primary="false" foreign="false" size="2" type="char(2)">
+				<references refColumn="Oznaka role" refTable="Rola" />
+				<refcolumn>Naziv role</refcolumn>
+				<reftable>Rola</reftable>
+			</column>
+			<column code="Korisnik" group="0" name="Korisnik" nullable="false" primary="false" foreign="false" size="30" type="varchar(30)">
+				<references refColumn="User ID" refTable="Korisnički nalog" />
+				<refcolumn>User ID</refcolumn>
+				<reftable>Korisnicki nalog</reftable>
+			</column>
+			<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="bigint" ai="true"/>
+			<column code="Od" group="0" name="Od" nullable="false" primary="false" foreign="false" size="" type="datetime" />
+			<column code="Do" group="0" name="Do" nullable="true" primary="false" foreign="false" size="" type="datetime" />
+			<crud>
+				<create>{call udsp_CreatePripadaRoli(?,?,?,?,?,?,?,?)}</create>
+				<retrieve>{call udsp_RetrievePripadaRoli()}</retrieve>
+				<update>{call udsp_UpdatePripadaRoli(?,?,?,?,?,?,?)}</update>
+				<delete>{call udsp_DeletePripadaRoli(?)}</delete>
+			</crud>
+		</table>
+		
+		<table code="Rola" name="Role" admin="true" central="false" poslovnica="false" apotekar="false">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Oznaka drzave" group="0" name="Oznaka drzave" nullable="false" primary="false" foreign="true" size="3" type="char(3)">
+				<references refColumn="Oznaka drzave" refTable="Poslovni sistem" />
+			</column>
+			<column code="Poslovni sistem" group="0" name="Poslovni sistem" nullable="false" primary="false" foreign="true" size="" type="bigint">
+				<references refColumn="Identifikator" refTable="Poslovni sistem" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Poslovni sistem</reftable>
+			</column>
+			<column code="Oznaka role" group="0" name="Oznaka role" nullable="false" primary="true" foreign="false" size="2" type="char(2)" />
+			<column code="Prioritet" group="0" name="Prioritet" nullable="false" primary="false" foreign="false" size="" type="smallint" />
+			<column code="Naziv role" group="0" name="Naziv role" nullable="false" primary="false" foreign="false" size="80" type="varchar(80)" />
+			<column code="Opis" group="0" name="Opis" nullable="true" primary="false" foreign="false" size="1000" type="varchar(1000)" />
+			<crud>
+				<create>{call udsp_CreateRola(?,?,?,?,?,?,?)}</create>
+				<retrieve>{call udsp_RetrieveRola()}</retrieve>
+				<update>{call udsp_UpdateRola(?,?,?,?,?,?)}</update>
+				<delete>{call udsp_DeleteRola(?)}</delete>
+			</crud>
+		</table>
+	</package>
+	
+	
+	<package name="Zaposleni u poslovnom sistemu" accessLevel="5">
+		<package name="Šifarnici">
+			<table code="Vrsta radnog odnosa" name="Vrsta radnog odnosa" admin="true" central="false" poslovnica="false" apotekar="false">
+				<groups>
+					<group id="0" name="Ime grupe" />
+				</groups>
+				<column code="Oznaka" group="0" name="Oznaka" nullable="false" primary="true" foreign="false" size="2" type="char(2)" />
+				<column code="Naziv" group="0" name="Naziv" nullable="false" primary="false" foreign="false" size="120" type="varchar(120)" />
+				<column code="Opis" group="0" name="Opis" nullable="true" primary="false" foreign="false" size="256" type="varchar(256)" />
+				<crud>
+					<create>{call udsp_CreateVrstaRadnogOdnosa(?,?,?,?)}</create>
+					<retrieve>{call udsp_RetrieveVrstaRadnogOdnosa()}</retrieve>
+					<update>{call udsp_UpdateVrstaRadnogOdnosa(?,?,?)}</update>
+					<delete>{call udsp_DeleteVrstaRadnogOdnosa(?)}</delete>
+				</crud>
+			</table>
+		</package>
+		<table code="Registar zaposlenih" name="Registar zaposlenih" admin="true" central="false" poslovnica="false" apotekar="false">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Redni broj evidencije" group="0" name="Redni broj evidencije" nullable="false" primary="true" foreign="false"  size="" type="int" ai="true"/>
+			<column code="Oznaka drzave" group="0" name="Oznaka drzave" nullable="false" primary="false" foreign="true" size="3" type="char(3)">
+				<references refColumn="Oznaka drzave" refTable="Poslovni sistem" />
+			</column>
+			<column code="Poslovni sistem" group="0" name="Poslovni sistem" nullable="false" primary="false" foreign="true" size="" type="bigint">
+				<references refColumn="Identifikator" refTable="Poslovni sistem" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Poslovni sistem</reftable>
+			</column>
+			<column code="Prezime" group="0" name="Prezime" nullable="false" primary="false" foreign="false" size="60" type="varchar(60)" />
+			<column code="Ime roditelja" group="0" name="Ime roditelja" nullable="true" primary="false" foreign="false" size="60" type="varchar(60)" />
+			<column code="Ime" group="0" name="Ime" nullable="false" primary="false" foreign="false" size="60" type="varchar(60)" />
+			<column code="Pol" group="0" name="Pol" nullable="false" primary="false" foreign="false" size="1" type="char(1)" />
+			<column code="Matični broj" group="0" name="Matični broj" nullable="true" primary="false" foreign="false" size="13" type="varchar(13)" />
+			<crud>
+				<create>{call udsp_CreateRegistarZaposlenih(?,?,?,?,?,?,?,?)}</create>
+				<retrieve>{call udsp_RetrieveRegistarZaposlenih()}</retrieve>
+				<update>{call udsp_UpdateRegistarZaposlenih(?,?,?,?,?,?,?,?)}</update>
+				<delete>{call udsp_DeleteRegistarZaposlenih(?)}</delete>
+			</crud>
+		</table>
+		
+
+		<table code="Raspored na radna mjesta" name="Radna mjesta korisnika" admin="true" central="false" poslovnica="false" apotekar="false">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Redni broj" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="4" type="numeric(4,0)" ai="true"/>
+			<column code="Oznaka drzave" group="0" name="Oznaka drzave" nullable="false" primary="false" foreign="true" size="3" type="char(3)">
+				<references refColumn="Oznaka drzave" refTable="Organizaciona jedinica" />
+				<references refColumn="Oznaka drzave" refTable="Katalog radnih mjesta" />
+				<references refColumn="Oznaka drzave" refTable="Registar zaposlenih" />
+			</column>
+			<column code="Poslovni sistem" group="0" name="Poslovni sistem" nullable="false" primary="false" foreign="true" size="" type="bigint">
+				<references refColumn="Identifikator poslovnog sistema" refTable="Organizaciona jedinica" />
+				<references refColumn="Poslovni sistem" refTable="Katalog radnih mjesta" />
+				<references refColumn="Poslovni sistem" refTable="Registar zaposlenih" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Poslovni sistem</reftable>
+			</column>
+			<column code="Zaposleni" group="0" name="Zaposleni" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Redni broj evidencije" refTable="Registar zaposlenih" />
+				<refcolumn>Redni broj evidencije</refcolumn>
+				<reftable>Registar zaposlenih</reftable>
+			</column>
+			<column code="Organizaciona jedinica" group="0" name="Organizaciona jedinica" nullable="true" primary="false" foreign="false" size="4" type="numeric(4)">
+				<references refColumn="Oznaka" refTable="Organizaciona jedinica" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Organizaciona jedinica</reftable>
+			</column>
+			<column code="Vrsta radnog odnosa" group="0" name="Vrsta radnog odnosa" nullable="false" primary="false" foreign="false" size="2" type="char(2)">
+				<references refColumn="Oznaka" refTable="Vrsta radnog odnosa" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Vrsta radnog odnosa</reftable>
+			</column>
+			<column code="Radno mjesto" group="0" name="Radno mjesto" nullable="false" primary="false" foreign="false" size="4" type="numeric(4,0)">
+				<references refColumn="Oznaka" refTable="Katalog radnih mjesta" />
+				<refcolumn>Naziv radnog mjesta</refcolumn>
+				<reftable>Katalog radnih mjesta</reftable>
+			</column>
+			<column code="Od" group="0" name="Od" nullable="false" primary="false" foreign="false" size="" type="datetime" />
+			<column code="Do" group="0" name="Do" nullable="true" primary="false" foreign="false" size="" type="datetime" />
+			<column code="Staž godina" group="0" name="Godine staža" nullable="false" primary="false" foreign="false" size="2" type="numeric(2)" />
+			<column code="Staž mjeseci" group="0" name="Mjeseci staža" nullable="false" primary="false" foreign="false" size="2" type="numeric(2)" />
+			<column code="Staž dana" group="0" name="Dani staža" nullable="false" primary="false" foreign="false" size="2" type="numeric(2)" />
+			<crud>
+				<create>{call udsp_CreateRasporedNaRadnaMjesta(?,?,?,?,?,?,?,?,?,?,?,?)}</create>
+				<retrieve>{call udsp_RetrieveRasporedNaRadnaMjesta()}</retrieve>
+				<update>{call udsp_UpdateRasporedNaRadnaMjesta(?,?,?,?,?,?,?,?,?,?,?,?)}</update>
+				<delete>{call udsp_DeleteRasporedNaRadnaMjesta(?)}</delete>
+			</crud>
+		</table>
+	</package>
+
+	<package name="Evidentiranje akcija" accessLevel="5">
+	<package name="Šifarnici">
+	<table code="Tip dogadjaja" name="Tip dogadjaja" admin="true" central="false" poslovnica="false" apotekar="false">
+		<groups>
+		<group id="0" name="Ime grupe"/>
+		</groups>
+		<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int"/>
+		<column code="Naziv" group="0" name="Naziv" nullable="false" primary="false" foreign="false" size="50" type="varchar(50)"/>
+		<column code="Opis" group="0" name="Opis" nullable="true" primary="false" foreign="false" size="200" type="varchar(200)"/>
+		<crud>
+			<create>{call udsp_CreateTipDogadjaja(?,?,?,?)}</create>
+			<retrieve>{call udsp_RetrieveTipDogadjaja()}</retrieve>
+			<update>{call udsp_UpdateTipDogadjaja(?,?,?)}</update>
+			<delete>{call udsp_DeleteTipDogadjaja(?)}</delete>
+		</crud>
+</table>
+	</package>
+		<table code="Evidencija dogadjaja" name="Evidencija dogadjaja" admin="true" central="false" poslovnica="false" apotekar="false">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" ai="true"/>
+			<column code="Oznaka drzave" group="0" name="Oznaka drzave" nullable="false" primary="false" foreign="true" size="3" type="char(3)">
+				<references refColumn="Oznaka drzave" refTable="Korisnički nalog" />
+				<!--<refcolumn>Oznaka</refcolumn>
+				<reftable>Država</reftable>-->
+			</column>
+			<column code="Identifikator poslovnog sistema" group="0" name="Poslovni sistem" nullable="false" primary="false" foreign="true" size="" type="bigint">
+				<references refColumn="Poslovni sistem" refTable="Korisnički nalog" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Poslovni sistem</reftable>
+			</column>
+			<column code="User ID" group="0" name="User ID" nullable="false" primary="false" foreign="false" size="30" type="varchar(30)">
+				<references refColumn="User ID" refTable="Korisnički nalog" />
+				<refcolumn>User ID</refcolumn>
+				<reftable>Korisnicki nalog</reftable>
+			</column>
+			<column code="Identifikator tipa dogadjaja" group="0" name="Tip dogadjaja" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Identifikator" refTable="Tip dogadjaja" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Tip dogadjaja</reftable>
+			</column>
+			<column code="Datum i vrijeme" group="0" name="Datum i vrijeme" nullable="false" primary="false" foreign="false" size="" type="datetime" />
+			<column code="Tabela" group="0" name="Tabela" nullable="false" primary="false" foreign="false" size="200" type="varchar(200)" />
+			<column code="ID zapisa" group="0" name="ID zapisa" nullable="false" primary="false" foreign="false" size="" type="int" />
+			<crud>
+				<create />
+				<retrieve>{call udsp_RetrieveEvidencijaDogadjaja()}  </retrieve>
+				<update />
+				<delete />
+			</crud>
+		</table>
+		<table code="Evidencija gresaka" name="Evidencija gresaka" admin="true" central="false" poslovnica="false" apotekar="false">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" ai="true"/>
+			<column code="Oznaka drzave" group="0" name="Oznaka drzave" nullable="true" primary="false" foreign="true" size="3" type="char(3)">
+				<references refColumn="Oznaka drzave" refTable="Korisnički nalog" />
+			</column>
+			<column code="Identifikator poslovnog sistema" group="0" name="Poslovni sistem" nullable="true" primary="false" foreign="true" size="" type="bigint">
+				<references refColumn="Poslovni sistem" refTable="Korisnički nalog" />
+					<refcolumn>Naziv</refcolumn>
+				<reftable>Poslovni sistem</reftable>
+			</column>
+			<column code="User ID" group="0" name="User ID" nullable="true" primary="false" foreign="false" size="30" type="varchar(30)">
+				<references refColumn="User ID" refTable="Korisnički nalog" />
+				<refcolumn>User ID</refcolumn>
+				<reftable>Korisnicki nalog</reftable>
+			</column>
+			<column code="Poruka" group="0" name="Poruka" nullable="false" primary="false" foreign="false" size="200" type="varchar(200)" />
+			<column code="Datum i vrijeme" group="0" name="Datum i vrijeme" nullable="false" primary="false" foreign="false" size="" type="datetime" />
+			<column code="Stack trace" group="0" name="Stack trace" nullable="true" primary="false" foreign="false" size="200" type="varchar(200)" />
+			<crud>
+				<create />
+				<retrieve>{call udsp_RetrieveEvidencijaGresaka()}  </retrieve>
+				<update />
+				<delete />
+			</crud>
+		</table>
+		<table code="Evidencija pristupa" name="Evidencija pristupa" admin="true" central="false" poslovnica="false" apotekar="false">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" ai="true"/>
+			<column code="Oznaka drzave" group="0" name="Oznaka drzave" nullable="false" primary="false" foreign="true" size="3" type="char(3)">
+				<references refColumn="Oznaka drzave" refTable="Korisnički nalog" />
+			</column>
+			<column code="Identifikator poslovnog sistema" group="0" name="Poslovni sistem" nullable="false" primary="false" foreign="true" size="" type="bigint">
+				<references refColumn="Poslovni sistem" refTable="Korisnički nalog" />
+					<refcolumn>Naziv</refcolumn>
+				<reftable>Poslovni sistem</reftable>
+			</column>
+			<column code="User ID" group="0" name="User ID" nullable="false" primary="false" foreign="false" size="30" type="varchar(30)">
+				<references refColumn="User ID" refTable="Korisnički nalog" />
+				<refcolumn>User ID</refcolumn>
+				<reftable>Korisnicki nalog</reftable>
+			</column>
+			<column code="Datum i vrijeme prijave" group="0" name="Datum i vrijeme prijave" nullable="false" primary="false" foreign="false" size="" type="datetime" />
+			<column code="IP adresa" group="0" name="IP adresa" nullable="false" primary="false" foreign="false" size="15" type="varchar(15)" />
+			<crud>
+				<create />
+				<retrieve>{call udsp_RetrieveEvidencijaPristupa()}  </retrieve>
+				<update />
+				<delete />
+			</crud>
+		</table>
+	</package>
+
+	<package name="Unutrašnja organizacija">
+		<package name="Šifarnici">
+			<table code="Tip organizacione jedinice" name="Tip organizacione jedinice" admin="true" central="false" poslovnica="false" apotekar="false">
+				<groups>
+					<group id="0" name="Ime grupe" />
+				</groups>
+				<column code="Oznaka" group="0" name="Oznaka" nullable="false" primary="true" foreign="false" size="1" type="char(1)" />
+				<column code="Naziv" group="0" name="Naziv" nullable="false" primary="false" foreign="false" size="120" type="varchar(120)" />
+				<column code="Opis" group="0" name="Opis" nullable="true" primary="false" foreign="false" size="256" type="varchar(256)" />
+				<crud>
+					<create>{call udsp_CreateTipOrganizacioneJedinice(?,?,?,?)}</create>
+					<retrieve>{call udsp_RetrieveTipOrganizacioneJedinice()}</retrieve>
+					<update>{call udsp_UpdateTipOrganizacioneJedinice(?,?,?)}</update>
+					<delete>{call udsp_DeleteTipOrganizacioneJedinice(?)}</delete>
+				</crud>
+			</table>
+		</package>
+		<table code="Poslovni sistem" name="Prikaz podataka o poslovnom sistemu" admin="true" central="false" poslovnica="false" apotekar="false">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="bigint" ai="true">
+				<references refColumn="Poslovni sistem sljedbenik" refTable="Poslovni sistem" />
+			</column>
+			<column code="Oznaka drzave" group="0" name="Oznaka drzave" nullable="false" primary="false" foreign="true" size="3" type="char(3)">
+				<references refColumn="Oznaka" refTable="Država" />
+				<references refColumn="Oznaka drzave pravnog sljedbenika" refTable="Poslovni sistem" />
+				<references refColumn="Oznaka drzave" refTable="Naseljeno mjesto" />
+			</column>
+			<column code="Tip poslovnog sistema" group="0" name="Tip poslovnog sistema" nullable="false" primary="false" foreign="false" size="1" type="char(1)">
+				<references refColumn="Oznaka" refTable="Tip poslovnog sistema" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Tip poslovnog sistema</reftable>
+			</column>
+			<column code="Sjedište poslovnog sistema" group="0" name="Sjedište poslovnog sistema" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Oznaka" refTable="Naseljeno mjesto" />
+				<refcolumn>Naziv mjesta</refcolumn>
+				<reftable>Naseljeno mjesto</reftable>
+			</column>
+			<column code="Naziv" group="0" name="Naziv" nullable="false" primary="false" foreign="false" size="120" type="varchar(120)" />
+			<column code="Adresa" group="0" name="Adresa" nullable="true" primary="false" foreign="false" size="120" type="varchar(120)" />
+			<column code="Telefon" group="0" name="Telefon" nullable="true" primary="false" foreign="false" size="11" type="varchar(11)" />
+			<column code="email" group="0" name="email" nullable="true" primary="false" foreign="false" size="60" type="varchar(60)" />
+			<column code="www" group="0" name="www" nullable="true" primary="false" foreign="false" size="120" type="varchar(120)" />
+			<column code="Registracioni broj" group="0" name="Registracioni broj" nullable="false" primary="false" foreign="false" size="10" type="char(10)" />
+			<column code="PIB" group="0" name="PIB" nullable="false" primary="false" foreign="false" size="11" type="char(11)" />
+			<column code="Datum registracije" group="0" name="Datum registracije" nullable="false" primary="false" foreign="false" size="" type="datetime" />
+			<column code="Datum zatvaranja" group="0" name="Datum zatvaranja" nullable="true" primary="false" foreign="false" size="" type="datetime" />
+			<column code="Oznaka drzave pravnog sljedbenika" group="0" name="Oznaka drzave pravnog sljedbenika" nullable="true" primary="false" foreign="false" size="3" type="char(3)">
+				<references refColumn="Oznaka drzave" refTable="Poslovni sistem" />
+			</column>
+			<column code="Poslovni sistem sljedbenik" group="0" name="Poslovni sistem sljedbenik" nullable="true" primary="false" foreign="false" size="" type="bigint">
+				<references refColumn="Identifikator" refTable="Poslovni sistem" />
+			</column>
+			<crud>
+				<create />
+				<retrieve>{call udsp_RetrievePoslovniSistem()}</retrieve>
+				<update>{call udsp_UpdatePoslovniSistem(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)}</update>
+				<delete />
+			</crud>
+		</table>
+		<table code="Organizaciona jedinica" name="Organizaciona jedinica" admin="true" central="false" poslovnica="false" apotekar="false">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Oznaka" group="0" name="Oznaka" nullable="false" primary="true" foreign="false" size="4" type="numeric(4)" ai="true"/>
+			<column code="Oznaka drzave" group="0" name="Oznaka drzave" nullable="false" primary="false" foreign="true" size="3" type="char(3)">
+				<references refColumn="Oznaka drzave" refTable="Naseljeno mjesto" />
+				<references refColumn="Oznaka drzave" refTable="Izabrani tipovi organizacione jedinice" />
+				<references refColumn="Oznaka drzave" refTable="Poslovni sistem" />
+			</column>
+			<column code="Identifikator poslovnog sistema" group="0" name="Poslovni sistem" nullable="false" primary="false" foreign="true" size="" type="bigint">
+				<references refColumn="Poslovni sistem" refTable="Izabrani tipovi organizacione jedinice" />
+				<references refColumn="Identifikator" refTable="Poslovni sistem" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Poslovni sistem</reftable>
+			</column>
+			<column code="Tip organizacione jedinice" group="0" name="Tip" nullable="false" primary="false" foreign="false" size="1" type="char(1)">
+				<references refColumn="Tip organizacione jedinice" refTable="Izabrani tipovi organizacione jedinice">
+				</references>
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Tip organizacione jedinice</reftable>
+			</column>
+			<column code="Sjedište organizacione jedinice" group="0" name="Sjedište organizacione jedinice" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Oznaka" refTable="Naseljeno mjesto" />
+				<refcolumn>Naziv mjesta</refcolumn>
+				<reftable>Naseljeno mjesto</reftable>
+			</column>
+			<column code="Naziv" group="0" name="Naziv" nullable="false" primary="false" foreign="false" size="120" type="varchar(120)" />
+			<column code="Adresa" group="0" name="Adresa" nullable="true" primary="false" foreign="false" size="120" type="varchar(120)" />
+			<column code="Telefon" group="0" name="Telefon" nullable="true" primary="false" foreign="false" size="11" type="varchar(11)" />
+			<column code="email" group="0" name="email" nullable="true" primary="false" foreign="false" size="60" type="varchar(60)" />
+			<crud>
+				<create>{call udsp_CreateOrganizacionaJedinica(?,?,?,?,?,?,?,?,?)}</create>
+				<retrieve>{call udsp_RetrieveOrganizacionaJedinica()} </retrieve>
+				<update>{call udsp_UpdateOrganizacionaJedinica(?,?,?,?,?,?,?,?,?,?)} </update>
+				<delete>{call udsp_DeleteOrganizacionaJedinica(?,?)}</delete>
+			</crud>
+		</table>
+	</package>
+	
+	
+	<package name="Lijekovi" accessLevel="4 3 2">
+		<package name="Šifarnici">
+			<table code="Tip lijeka" name="Tip lijeka" admin="false" central="false" poslovnica="false" apotekar="false">
+				<groups>
+					<group id="0" name="Ime grupe" />
+				</groups>
+				<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" />
+				<column code="Naziv" group="0" name="Naziv" nullable="false" primary="false" foreign="false" size="50" type="varchar(50)" />
+				<column code="Opis" group="0" name="Opis" nullable="true" primary="false" foreign="false" size="150" type="varchar(150)" />
+				<crud>
+					<create>{call udsp_CreateTipLijeka(?,?,?,?)}</create>
+					<retrieve>{call udsp_RetrieveTipLijeka()}</retrieve>
+					<update>{call udsp_UpdateTipLijeka(?,?,?)}</update>
+					<delete>{call udsp_DeleteTipLijeka(?)}</delete>
+				</crud>
+			</table>
+				<table code="Oblik lijeka" name="Oblik lijeka" admin="false" central="false" poslovnica="false" apotekar="false">
+				<groups>
+					<group id="0" name="Ime grupe" />
+				</groups>
+				<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" />
+				<column code="Naziv" group="0" name="Naziv" nullable="false" primary="false" foreign="false" size="50" type="varchar(50)" />
+				<column code="Opis" group="0" name="Opis" nullable="true" primary="false" foreign="false" size="150" type="varchar(150)" />
+				<crud>
+					<create>{call udsp_CreateOblikLijeka(?,?,?,?)}</create>
+					<retrieve>{call udsp_RetrieveOblikLijeka()}</retrieve>
+					<update>{call udsp_UpdateOblikLijeka(?,?,?,?)}</update>
+					<delete>{call udsp_DeleteOblikLijeka(?,?)}</delete>
+				</crud>
+			</table>
+	</package>
+		<table code="Lijek" name="Lijek" admin="false" central="true" poslovnica="false" apotekar="false">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" ai="true"/>
+			<column code="Identifikator tipa lijeka" group="0" name="Tip lijeka" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Identifikator" refTable="Tip lijeka" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Tip lijeka</reftable>
+			</column>
+			<column code="Identifikator oblika lijeka" group="0" name="Oblik lijeka" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Identifikator" refTable="Oblik lijeka" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Oblik lijeka</reftable>
+			</column>
+			<column code="Naziv" group="0" name="Naziv" nullable="false" primary="false" foreign="false" size="50" type="varchar(50)" />
+			<column code="Opis" group="0" name="Opis" nullable="true" primary="false" foreign="false" size="150" type="varchar(150)" />
+			<column code="Datum proizvodnje" group="0" name="Datum proizvodnje" nullable="false" primary="false" foreign="false" size="" type="datetime" />
+			<column code="Datum isteka" group="0" name="Datum isteka" nullable="false" primary="false" foreign="false" size="" type="datetime" />
+			<column code="Proizvođač" group="0" name="Proizvođač" nullable="false" primary="false" foreign="false" size="50" type="varchar(50)" />
+			<column code="Doza" group="0" name="Doza" nullable="false" primary="false" foreign="false" size="20" type="varchar(20)" />
+			<column code="Indikacije" group="0" name="Indikacije" nullable="true" primary="false" foreign="false" size="150" type="varchar(150)" />
+			<column code="Recept" group="0" name="Recept" nullable="false" primary="false" foreign="false" size="" type="bit" />
+			<column code="U upotrebi" group="0" name="U upotrebi" nullable="false" primary="false" foreign="false" size="" type="bit" />
+			<column code="Cijena sa receptom" group="0" name="Cijena sa receptom" nullable="false" primary="false" foreign="false" size="" type="float" />
+			<column code="Cijena bez recepta" group="0" name="Cijena bez recepta" nullable="false" primary="false" foreign="false" size="" type="float" />
+			<crud>
+				<create>{call udsp_CreateLijek(?,?,?,?,?,?,?,?,?,?,?,?,?,?)}</create>
+				<retrieve>{call udsp_RetrieveLijek()}</retrieve>
+				<update>{call udsp_UpdateLijek(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)}</update>
+				<delete>{call udsp_DeleteLijek(?,?)}</delete>
+			</crud>
+		</table>
+	</package>
+	
+	<package name="Poslovnica" accessLevel="3 2">
+	<table code="Lijek u poslovnici" name="Lijekovi u našoj poslovnici" admin="false" central="false" poslovnica="true" apotekar="false">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" ai="true"/>
+			<column code="Identifikator lijeka" group="0" name="Lijek" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Identifikator" refTable="Lijek" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Lijek</reftable>
+			</column>
+			<column code="Identifikator poslovnog sistema" group="0" name="Poslovni sistem" nullable="false" primary="false" foreign="true" size="" type="bigint">
+				<references refColumn="Identifikator poslovnog sistema" refTable="Organizaciona jedinica" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Poslovni sistem</reftable>
+			</column>
+			<column code="Identifikator organizacione jedinice" group="0" name="Organizaciona jedinica" nullable="false" primary="false" foreign="false" size="4" type="numeric(4)">
+				<references refColumn="Oznaka" refTable="Organizaciona jedinica" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Organizaciona jedinica</reftable>
+			</column>
+			<column code="Oznaka drzave" group="0" name="Oznaka drzave" nullable="false" primary="false" foreign="true" size="3" type="char(3)">
+				<references refColumn="Oznaka drzave" refTable="Organizaciona jedinica" />
+			</column>
+			<column code="Kolicina" group="0" name="Kolicina" nullable="false" primary="false" foreign="false" size="" type="int" />
+			<column code="Od" group="0" name="Od" nullable="true" primary="false" foreign="true" size="" type="datetime" />
+			<column code="Do" group="0" name="Do" nullable="true" primary="false" foreign="true" size="" type="datetime" />
+			<crud>
+				<create>{call udsp_CreateLijekUPoslovnici(?,?,?,?,?,?,?,?)}</create>
+				<retrieve>{call udsp_RetrieveLijekUPoslovnici(?)}</retrieve>
+				<update>{call udsp_UpdateLijekUPoslovnici(?,?,?,?,?,?,?,?,?)}</update>
+				<delete>{call udsp_DeleteLijekUPoslovnici(?,?)}</delete>
+			</crud>
+		</table>
+		<table code="Lijek u poslovnici" name="Lijekovi ostalih poslovnica" admin="false" central="false" poslovnica="false" apotekar="false">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" ai="true"/>
+			<column code="Identifikator lijeka" group="0" name="Lijek" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Identifikator" refTable="Lijek" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Lijek</reftable>
+			</column>
+			<column code="Identifikator organizacione jedinice" group="0" name="Organizaciona jedinica" nullable="false" primary="false" foreign="false" size="4" type="numeric(4)">
+				<references refColumn="Oznaka" refTable="Organizaciona jedinica" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Organizaciona jedinica</reftable>
+			</column>
+			<column code="Kolicina" group="0" name="Kolicina" nullable="false" primary="false" foreign="false" size="" type="int" />
+			<column code="Od" group="0" name="Od" nullable="false" primary="false" foreign="false" size="" type="datetime" />
+			<column code="Do" group="0" name="Do" nullable="true" primary="false" foreign="false" size="" type="datetime" />
+			<crud>
+				<create></create>
+				<retrieve>{call udsp_RetrieveLijekoviOstalihPoslovnica(?)}</retrieve>
+				<update />
+				<delete />
+			</crud>
+		</table>
+
+	
+	</package>
+	
+	<package name="Centralno skladište" accessLevel="4">
+		<table code="Lijek u centralnom skladištu" name="Lijekovi u centralnom skladištu" admin="false" central="true" poslovnica="false" apotekar="false">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" ai="true"/>
+			<column code="Identifikator lijeka" group="0" name="Lijek" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Identifikator" refTable="Lijek" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Lijek</reftable>
+			</column>
+			<column code="Identifikator poslovnog sistema" group="0" name="Poslovni sistem" nullable="false" primary="false" foreign="true" size="" type="bigint">
+				<references refColumn="Identifikator poslovnog sistema" refTable="Organizaciona jedinica" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Poslovni sistem</reftable>
+			</column>
+			<column code="Identifikator organizacione jedinice" group="0" name="Organizaciona jedinica" nullable="false" primary="false" foreign="false" size="4" type="numeric(4)">
+				<references refColumn="Oznaka" refTable="Organizaciona jedinica" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Organizaciona jedinica</reftable>
+			</column>
+			<column code="Oznaka drzave" group="0" name="Oznaka drzave" nullable="false" primary="false" foreign="true" size="3" type="char(3)">
+				<references refColumn="Oznaka drzave" refTable="Organizaciona jedinica" />
+			</column>
+			<column code="Kolicina" group="0" name="Kolicina" nullable="false" primary="false" foreign="false" size="" type="int" />
+			<column code="Od" group="0" name="Od" nullable="true" primary="false" foreign="true" size="" type="datetime" />
+			<column code="Do" group="0" name="Do" nullable="true" primary="false" foreign="true" size="" type="datetime" />
+			<crud>
+				<create>{call udsp_CreateLijekUCentralnomSkladistu(?,?,?,?,?,?,?,?)}</create>
+				<retrieve>{call udsp_RetrieveLijekUCentralnomSkladistu()}</retrieve>
+				<update>{call udsp_UpdateLijekUCentralnomSkladistu(?,?,?,?,?,?,?,?,?)}</update>
+				<delete>{call udsp_DeleteLijekUCentralnomSkladistu(?,?)}</delete>
+			</crud>
+		</table>
+	</package>
+	
+	
+	<package name="Prodaja" accessLevel="3 2">
+		<package name="Šifarnici">
+				<table code="Metoda placanja" name="Status prodaje" admin="false" central="false" poslovnica="false" apotekar="false">
+					<groups>
+						<group id="0" name="Ime grupe" />
+					</groups>
+					<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" />
+					<column code="Naziv" group="0" name="Naziv" nullable="false" primary="false" foreign="false" size="50" type="varchar(50)" />
+					<column code="Opis" group="0" name="Opis" nullable="true" primary="false" foreign="false" size="150" type="varchar(150)" />
+					<crud>
+						<create>{call udsp_CreateMetodaPlacanja(?,?,?,?)}</create>
+						<retrieve>{call udsp_RetrieveMetodaPlacanja()}</retrieve>
+						<update />
+						<delete />
+					</crud>
+				</table>
+		</package>
+		<table code="Prodaja" name="Prodaja" admin="false" central="true" poslovnica="false" apotekar="true">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" ai="true"/>
+			<column code="Identifikator metode placanja" group="0" name="Status prodaje" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Identifikator" refTable="Metoda placanja" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Metoda placanja</reftable>
+			</column>
+			<column code="Oznaka drzave" group="0" name="Oznaka drzave" nullable="false" primary="false" foreign="true" size="3" type="char(3)">
+				<references refColumn="Oznaka drzave" refTable="Registar zaposlenih" />
+			</column>
+			<column code="Poslovni sistem" group="0" name="Poslovni sistem" nullable="false" primary="false" foreign="true" size="" type="bigint">
+				<references refColumn="Poslovni sistem" refTable="Registar zaposlenih" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Poslovni sistem</reftable>
+			</column>
+			<column code="Rb evidencije prodavca" group="0" name="Prodavac" nullable="true" primary="false" foreign="true" size="" type="int">
+				<references refColumn="Redni broj evidencije" refTable="Registar zaposlenih" />
+				<refcolumn>Redni broj evidencije</refcolumn>
+				<reftable>Registar zaposlenih</reftable>
+			</column>
+			<column code="Poslovni saradnik" group="0" name="Poslovni saradnik" nullable="true" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Identifikator" refTable="Poslovni saradnik" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Poslovni saradnik</reftable>
+			</column>
+			<column code="Datum i vrijeme prodaje" group="0" name="Datum i vrijeme prodaje" nullable="true" primary="false" foreign="true" size="" type="datetime" />
+			<column code="Ukupan iznos bez PDV" group="0" name="Ukupan iznos bez PDV" nullable="true" primary="false" foreign="true" size="" type="float" />
+			<column code="Ukupan iznos sa PDV" group="0" name="Ukupan iznos sa PDV" nullable="true" primary="false" foreign="true" size="" type="float" />
+			<crud>
+				<create>{call udsp_CreateProdaja(?,?,?,?,?,?,?,?,?)}</create>
+				<retrieve>{call udsp_RetrieveProdaja(?)}</retrieve>
+				<update>{call udsp_UpdateProdaja(?,?,?,?,?,?,?,?,?,?)}</update>
+				<delete>{call udsp_DeleteProdaja(?,?)}</delete>
+			</crud>
+		</table>
+				<table code="Recept" name="Recept" admin="false" central="false" poslovnica="false" apotekar="true">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" ai="true"/>
+			<column code="Broj recepta" group="0" name="Broj recepta" nullable="false" primary="false" foreign="false" size="50" type="varchar(50)" />
+			<column code="Datum izdavanja" group="0" name="Datum izdavanja" nullable="false" primary="false" foreign="false" size="" type="datetime" />
+			<column code="Datum vazenja" group="0" name="Datum vazenja" nullable="false" primary="false" foreign="false" size="" type="datetime" />
+			<column code="Ime pacijenta" group="0" name="Ime pacijenta" nullable="false" primary="false" foreign="false" size="70" type="varchar(70)" />
+			<column code="Kontakt informacije pacijenta" group="0" name="Kontakt informacije pacijenta" nullable="false" primary="false" foreign="false" size="50" type="varchar(50)" />
+			<column code="Ime doktora" group="0" name="Ime doktora" nullable="false" primary="false" foreign="false" size="70" type="varchar(70)" />
+			<column code="Kontakt informacije doktora" group="0" name="Kontakt informacije doktora" nullable="false" primary="false" foreign="false" size="50" type="varchar(50)" />
+			<column code="Maksimalne obnove" group="0" name="Maksimalne obnove" nullable="false" primary="false" foreign="false" size="" type="int" />
+			<column code="Trenutne obnove" group="0" name="Trenutne obnove" nullable="false" primary="false" foreign="false" size="" type="int" />
+			<column code="Napomene" group="0" name="Napomene" nullable="true" primary="false" foreign="false" size="150" type="varchar(150)" />
+			<crud>
+				<create>{call udsp_CreateRecept(?,?,?,?,?,?,?,?,?,?,?)}</create>
+				<retrieve>{call udsp_RetrieveRecept()}</retrieve>
+				<update>{call udsp_UpdateRecept(?,?,?,?,?,?,?,?,?,?,?,?)}</update>
+				<delete>{call udsp_DeleteRecept(?,?)}</delete>
+			</crud>
+		</table>
+          
+		<table code="Stavka maloprodaje" name="Stavka maloprodaje" admin="false" central="false" poslovnica="false" apotekar="true">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Identifikator" group="0" name="Identifikator" nullable="true" primary="true" foreign="false" size="" type="int" ai="true"/>
+			<column code="Identifikator prodaje" group="0" name="Prodaja" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Identifikator" refTable="Prodaja" />
+				<refcolumn>Identifikator</refcolumn>
+				<reftable>Prodaja</reftable>
+			</column>
+			<column code="Identifikator lijeka u poslovnici" group="0" name="Lijek u poslovnici" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Identifikator" refTable="Lijek u poslovnici" />
+				<refcolumn>Identifikator</refcolumn>
+				<reftable>Lijek u poslovnici</reftable>
+			</column>
+			<column code="Identifikator poslovnog sistema" group="0" name="Poslovni sistem" nullable="false" primary="false" foreign="true" size="" type="bigint">
+				<references refColumn="Identifikator poslovnog sistema" refTable="Lijek u poslovnici" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Poslovni sistem</reftable>
+			</column>
+			<column code="Identifikator organizacione jedinice" group="0" name="Organizaciona jedinica" nullable="false" primary="false" foreign="false" size="4" type="numeric(4)">
+				<references refColumn="Identifikator organizacione jedinice" refTable="Lijek u poslovnici" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Organizaciona jedinica</reftable>
+			</column>
+			<column code="Oznaka drzave" group="0" name="Oznaka drzave" nullable="false" primary="false" foreign="true" size="3" type="char(3)">
+				<references refColumn="Oznaka drzave" refTable="Lijek u poslovnici" />
+			</column>
+			<column code="Kolicina prodatog lijeka" group="0" name="Kolicina prodatog lijeka" nullable="false" primary="false" foreign="false" size="" type="int" />
+			<column code="Recept" group="0" name="Recepti" nullable="true" primary="false" foreign="false" size="" type="int" >
+				<refcolumn>Identifikator</refcolumn>
+				<reftable>Recept</reftable>
+			</column>
+			<column code="Ukupan iznos" group="0" name="Ukupan iznos" nullable="true" primary="false" foreign="true" size="" type="float" />
+			<crud>
+				<create>{call udsp_CreateStavkaMaloprodaje(?,?,?,?,?,?,?,?,?)}</create>
+				<retrieve>{call udsp_RetrieveStavkaMaloprodaje(?)}</retrieve>
+				<update>{call udsp_UpdateStavkaMaloprodaje(?,?,?,?,?,?,?,?,?,?)}</update>
+				<delete>{call udsp_DeleteStavkaMaloprodaje(?,?)}</delete>
+			</crud>
+		</table>
+	</package>
+	
+		<package name="Prodaja" accessLevel="4">
+		<package name="Šifarnici">
+				<table code="Metoda placanja" name="Status prodaje" admin="false" central="false" poslovnica="false" apotekar="false">
+					<groups>
+						<group id="0" name="Ime grupe" />
+					</groups>
+					<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" />
+					<column code="Naziv" group="0" name="Naziv" nullable="false" primary="false" foreign="false" size="50" type="varchar(50)" />
+					<column code="Opis" group="0" name="Opis" nullable="true" primary="false" foreign="false" size="150" type="varchar(150)" />
+					<crud>
+						<create>{call udsp_CreateMetodaPlacanja(?,?,?,?)}</create>
+						<retrieve>{call udsp_RetrieveMetodaPlacanja()}</retrieve>
+						<update>{call udsp_UpdateMetodaPlacanja(?,?,?,?)}</update>
+						<delete> {call udsp_DeleteMetodaPlacanja(?,?)}</delete>
+					</crud>
+				</table>
+		</package>
+		<table code="Prodaja" name="Prodaja" admin="false" central="true" poslovnica="false" apotekar="true">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" ai="true"/>
+			<column code="Identifikator metode placanja" group="0" name="Status prodaje" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Identifikator" refTable="Metoda placanja" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Metoda placanja</reftable>
+			</column>
+			<column code="Oznaka drzave" group="0" name="Oznaka drzave" nullable="false" primary="false" foreign="true" size="3" type="char(3)">
+				<references refColumn="Oznaka drzave" refTable="Registar zaposlenih" />
+			</column>
+			<column code="Poslovni sistem" group="0" name="Poslovni sistem" nullable="false" primary="false" foreign="true" size="" type="bigint">
+				<references refColumn="Poslovni sistem" refTable="Registar zaposlenih" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Poslovni sistem</reftable>
+			</column>
+			<column code="Rb evidencije prodavca" group="0" name="Prodavac" nullable="true" primary="false" foreign="true" size="" type="int">
+				<references refColumn="Redni broj evidencije" refTable="Registar zaposlenih" />
+				<refcolumn>Redni broj evidencije</refcolumn>
+				<reftable>Registar zaposlenih</reftable>
+			</column>
+			<column code="Poslovni saradnik" group="0" name="Poslovni saradnik" nullable="true" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Identifikator" refTable="Poslovni saradnik" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Poslovni saradnik</reftable>
+			</column>
+			<column code="Datum i vrijeme prodaje" group="0" name="Datum i vrijeme prodaje" nullable="true" primary="false" foreign="true" size="" type="datetime" />
+			<column code="Ukupan iznos bez PDV" group="0" name="Ukupan iznos bez PDV" nullable="true" primary="false" foreign="true" size="" type="float" />
+			<column code="Ukupan iznos sa PDV" group="0" name="Ukupan iznos sa PDV" nullable="true" primary="false" foreign="true" size="" type="float" />
+			<crud>
+				<create>{call udsp_CreateProdaja(?,?,?,?,?,?,?,?,?)}</create>
+				<retrieve>{call udsp_RetrieveProdaja(?)}</retrieve>
+				<update>{call udsp_UpdateProdaja(?,?,?,?,?,?,?,?,?,?)}</update>
+				<delete>{call udsp_DeleteProdaja(?,?)}</delete>
+			</crud>
+		</table>
+		<table code="Stavka veleprodaje" name="Stavka veleprodaje" admin="false" central="true" poslovnica="false" apotekar="false">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" ai="true"/>
+			<column code="Identifikator lijeka u centralnom skladistu" group="0" name="Lijek u centralnom skladištu" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Identifikator" refTable="Lijek u centralnom skladištu" />
+				<refcolumn>Identifikator</refcolumn>
+				<reftable>Lijek u centralnom skladištu</reftable>
+			</column>
+			<column code="Identifikator prodaje" group="0" name="Prodaja" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Identifikator" refTable="Prodaja" />
+				<refcolumn>Identifikator</refcolumn>
+				<reftable>Prodaja</reftable>
+			</column>
+			<column code="Identifikator poslovnog sistema" group="0" name="Poslovni sistem" nullable="false" primary="false" foreign="true" size="" type="bigint">
+				<references refColumn="Identifikator poslovnog sistema" refTable="Lijek u centralnom skladištu" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Poslovni sistem</reftable>
+			</column>
+			<column code="Identifikator organizacione jedinice" group="0" name="Organizaciona jedinica" nullable="false" primary="false" foreign="false" size="4" type="numeric(4)">
+				<references refColumn="Identifikator organizacione jedinice" refTable="Lijek u centralnom skladištu" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Organizaciona jedinica</reftable>
+			</column>
+			<column code="Kolicina prodatog lijeka" group="0" name="Kolicina prodatog lijeka" nullable="false" primary="false" foreign="false" size="" type="int" />
+			<column code="Ukupan  iznos" group="0" name="Ukupan  iznos" nullable="true" primary="false" foreign="true" size="" type="float" />
+			<column code="Oznaka drzave" group="0" name="Oznaka drzave" nullable="false" primary="false" foreign="true" size="3" type="char(3)">
+				<references refColumn="Oznaka drzave" refTable="Lijek u centralnom skladištu" />
+			</column>
+			<crud>
+				<create>{call udsp_CreateStavkaVeleprodaje(?,?,?,?,?,?,?,?)}</create>
+				<retrieve>{call udsp_RetrieveStavkaVeleprodaje(?)}</retrieve>
+				<update>{call udsp_UpdateStavkaVeleprodaje(?,?,?,?,?,?,?,?,?)}</update>
+				<delete>{call udsp_DeleteStavkaVeleprodaje(?,?)}</delete>
+			</crud>
+		</table>
+	</package>
+	
+	
+	<package name="Nabavka" accessLevel="3 2">
+		<package name="Šifarnici">
+			<table code="Status nabavke lijeka" name="Status nabavke lijeka" admin="false" central="false" poslovnica="false" apotekar="false">
+				<groups>
+					<group id="0" name="Ime grupe" />
+				</groups>
+				<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" />
+				<column code="Naziv" group="0" name="Naziv" nullable="false" primary="false" foreign="false" size="50" type="varchar(50)" />
+				<column code="Opis" group="0" name="Opis" nullable="true" primary="false" foreign="false" size="150" type="varchar(150)" />
+				<crud>
+					<create>{call udsp_CreateStatusNabavkeLijeka(?,?,?,?)}</create>
+					<retrieve>{call udsp_RetrieveStatusNabavkeLijeka()}</retrieve>
+					<update>{call udsp_UpdateStatusNabavkeLijeka(?,?,?,?)}</update>
+					<delete>{call udsp_DeleteStatusNabavkeLijeka(?,?)}</delete>
+				</crud>
+			</table>			
+		</package>
+			
+		<table code="Nabavka lijeka" name="Nabavka lijeka" admin="false" central="true" poslovnica="true" apotekar="false">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" ai="true"/>
+			<column code="Identifikator statusa nabavke" group="0" name="Status nabavke" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Identifikator" refTable="Status nabavke lijeka" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Status nabavke lijeka</reftable>
+			</column>
+			<column code="Oznaka drzave" group="0" name="Oznaka drzave" nullable="false" primary="false" foreign="true" foreisize="3" type="char(3)">
+				<references refColumn="Oznaka drzave" refTable="Organizaciona jedinica" />
+				<references refColumn="Oznaka drzave" refTable="Registar zaposlenih" />
+			</column>
+			<column code="Rb evidencije odgovornog lica" group="0" name="Odgovorno lice" nullable="true" primary="false" foreign="true" size="" type="int">
+				<references refColumn="Redni broj evidencije" refTable="Registar zaposlenih" />
+				<refcolumn>Redni broj evidencije</refcolumn>
+				<reftable>Registar zaposlenih</reftable>
+			</column>
+			<column code="Identifikator poslovnog sistema" group="0" name="Poslovni sistem" nullable="false" primary="false" foreign="true" size="" type="bigint">
+				<references refColumn="Identifikator poslovnog sistema" refTable="Organizaciona jedinica" />
+				<references refColumn="Poslovni sistem" refTable="Registar zaposlenih" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Poslovni sistem</reftable>
+			</column>
+			<column code="Identifikator organizacione jedinice" group="0" name="Organizaciona jedinica" nullable="true" primary="false" foreign="true" size="4" type="numeric(4)">
+				<references refColumn="Oznaka" refTable="Organizaciona jedinica" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Organizaciona jedinica</reftable>
+			</column>
+			<column code="Datum nabavke" group="0" name="Datum nabavke" nullable="true" primary="false" foreign="true" size="" type="datetime" />
+			<column code="Ukupan iznos nabavke" group="0" name="Ukupan iznos nabavke" nullable="true" primary="false" foreign="true" size="" type="float" />
+			<crud>
+				<create>{call udsp_CreateNabavkaLijeka(?,?,?,?,?,?,?,?)}</create>
+				<retrieve>{call udsp_RetrieveNabavkaLijeka(?)}</retrieve>
+				<update>{call udsp_UpdateNabavkaLijeka(?,?,?,?,?,?,?,?,?)}</update>
+				<delete>{call udsp_DeleteNabavkaLijeka(?,?)}</delete>
+			</crud>
+		</table>
+
+		<table code="Stavka nabavke iz centralnog skladista" name="Stavka nabavke iz centralnog skladista" admin="false" central="false" poslovnica="true" apotekar="false">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Identifikator" group="0" name="Identifikator" nullable="true" primary="true" foreign="false" size="" type="int" ai="true"/>
+			<column code="Identifikator lijeka u centralnom skladistu" group="0" name="Lijek u centralnom skladistu" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Identifikator" refTable="Lijek u centralnom skladištu" />
+				<refcolumn>Identifikator</refcolumn>
+				<reftable>Lijek u centralnom skladištu</reftable>
+			</column>
+			<column code="Identifikator nabavke" group="0" name="Nabavka" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Identifikator" refTable="Nabavka lijeka" />
+				<refcolumn>Identifikator</refcolumn>
+				<reftable>Nabavka lijeka</reftable>
+			</column>
+
+			<column code="Identifikator poslovnog sistema" group="0" name="Poslovni sistem" nullable="true" primary="false" foreign="true" size="" type="bigint">
+				<references refColumn="Identifikator poslovnog sistema" refTable="Lijek u centralnom skladištu" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Poslovni sistem</reftable>
+			</column>
+			<column code="Identifikator organizacione jedinice" group="0" name="Mjesto dobavljaca" nullable="true" primary="false" foreign="true" size="4" type="numeric(4)">
+				<references refColumn="Identifikator organizacione jedinice" refTable="Lijek u centralnom skladištu" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Organizaciona jedinica</reftable>
+			</column>
+
+			<column code="Oznaka drzave" group="0" name="Oznaka drzave" nullable="false" primary="false" foreign="true" size="3" type="char(3)">
+				<references refColumn="Oznaka drzave" refTable="Lijek u centralnom skladištu" />
+			</column>
+			<column code="Kolicina lijeka" group="0" name="Kolicina lijeka" nullable="false" primary="false" foreign="false" size="" type="int" />
+			<column code="Ukupan iznos bez PDV" group="0" name="Ukupan iznos bez PDV" nullable="true" primary="false" foreign="true" size="" type="float" />
+			<crud>
+				<create>{call udsp_CreateStavkaNabavkeIzCS(?,?,?,?,?,?,?,?)}</create>
+				<retrieve>{call udsp_RetrieveStavkaNabavkeIzCentralnogSkladista(?)}</retrieve>
+				<update>{call udsp_UpdateStavkaNabavkeIzCS(?,?,?,?,?,?,?,?,?)}</update>
+				<delete>{call udsp_DeleteStavkaNabavkeIzCS(?,?)}</delete>
+			</crud>
+		</table>
+		<table code="Stavka nabavke iz poslovnice" name="Stavka nabavke iz poslovnice" admin="false" central="false" poslovnica="true" apotekar="false">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" ai="true"/>
+			<column code="Identifikator lijeka u poslovnici" group="0" name="Lijekovi u poslovnicama" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Identifikator" refTable="Lijek u poslovnici" />
+				<refcolumn>Identifikator</refcolumn>
+				<reftable>Lijek u poslovnici</reftable>
+			</column>
+			<column code="Identifikator nabavke" group="0" name="Nabavka" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Identifikator" refTable="Nabavka lijeka" />
+				<refcolumn>Identifikator</refcolumn>
+				<reftable>Nabavka lijeka</reftable>
+			</column>
+			<column code="Identifikator poslovnog sistema" group="0" name="Poslovni sistem" nullable="false" primary="false" foreign="true" size="" type="bigint">
+				<references refColumn="Identifikator poslovnog sistema" refTable="Lijek u poslovnici" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Poslovni sistem</reftable>
+			</column>
+			<column code="Identifikator organizacione jedinice" group="0" name="Poslovnica izabranog lijeka" nullable="true" primary="false" foreign="true" size="4" type="numeric(4)">
+				<references refColumn="Identifikator organizacione jedinice" refTable="Lijek u poslovnici" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Organizaciona jedinica</reftable>
+			</column>
+			
+			<column code="Oznaka drzave" group="0" name="Oznaka drzave" nullable="false" primary="false" foreign="true" size="3" type="char(3)">
+				<references refColumn="Oznaka drzave" refTable="Lijek u poslovnici" />
+			</column>
+			<column code="Kolicina lijeka" group="0" name="Kolicina lijeka" nullable="false" primary="false" foreign="false" size="" type="int" />
+			<column code="Ukupan iznos" group="0" name="Ukupan iznos" nullable="true" primary="false" size="" type="float" foreign="true"/>		
+			<crud>
+				<create>{call udsp_CreateStavkaNabavkeIzPoslovnice(?,?,?,?,?,?,?,?)}</create>
+				<retrieve>{call udsp_RetrieveStavkaNabavkeIzPoslovnice(?)}</retrieve>
+				<update>{call udsp_UpdateStavkaNabavkeIzPoslovnice(?,?,?,?,?,?,?,?,?)}</update>
+				<delete>{call udsp_DeleteStavkaNabavkeIzPoslovnice(?,?)}</delete>
+			</crud>
+		</table>	
+	</package>
+	
+	
+	<package name="Nabavka" accessLevel="4">
+		<package name="Šifarnici">
+			<table code="Status nabavke lijeka" name="Status nabavke lijeka" admin="false" central="false" poslovnica="false" apotekar="false">
+				<groups>
+					<group id="0" name="Ime grupe" />
+				</groups>
+				<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" />
+				<column code="Naziv" group="0" name="Naziv" nullable="false" primary="false" foreign="false" size="50" type="varchar(50)" />
+				<column code="Opis" group="0" name="Opis" nullable="true" primary="false" foreign="false" size="150" type="varchar(150)" />
+				<crud>
+					<create>{call udsp_CreateStatusNabavkeLijeka(?,?,?,?)}</create>
+					<retrieve>{call udsp_RetrieveStatusNabavkeLijeka()}</retrieve>
+					<update>{call udsp_UpdateStatusNabavkeLijeka(?,?,?,?)}</update>
+					<delete>{call udsp_DeleteStatusNabavkeLijeka(?,?)}</delete>
+				</crud>
+			</table>			
+		</package>
+		
+		
+		<table code="Nabavka lijeka" name="Nabavka lijeka" admin="false" central="true" poslovnica="true" apotekar="false">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" ai="true"/>
+			<column code="Identifikator statusa nabavke" group="0" name="Status nabavke" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Identifikator" refTable="Status nabavke lijeka" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Status nabavke lijeka</reftable>
+			</column>
+			<column code="Oznaka drzave" group="0" name="Oznaka drzave" nullable="false" primary="false" foreign="true" foreisize="3" type="char(3)">
+				<references refColumn="Oznaka drzave" refTable="Organizaciona jedinica" />
+				<references refColumn="Oznaka drzave" refTable="Registar zaposlenih" />
+			</column>
+			<column code="Rb evidencije odgovornog lica" group="0" name="Odgovorno lice" nullable="true" primary="false" foreign="true" size="" type="int">
+				<references refColumn="Redni broj evidencije" refTable="Registar zaposlenih" />
+				<refcolumn>Redni broj evidencije</refcolumn>
+				<reftable>Registar zaposlenih</reftable>
+			</column>
+			<column code="Identifikator poslovnog sistema" group="0" name="Poslovni sistem" nullable="false" primary="false" foreign="true" size="" type="bigint">
+				<references refColumn="Identifikator poslovnog sistema" refTable="Organizaciona jedinica" />
+				<references refColumn="Poslovni sistem" refTable="Registar zaposlenih" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Poslovni sistem</reftable>
+			</column>
+			<column code="Identifikator organizacione jedinice" group="0" name="Organizaciona jedinica" nullable="true" primary="false" foreign="true" size="4" type="numeric(4)">
+				<references refColumn="Oznaka" refTable="Organizaciona jedinica" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Organizaciona jedinica</reftable>
+			</column>
+			<column code="Datum nabavke" group="0" name="Datum nabavke" nullable="true" primary="false" foreign="true" size="" type="datetime" />
+			<column code="Ukupan iznos nabavke" group="0" name="Ukupan iznos nabavke" nullable="true" primary="false" foreign="true" size="" type="float" />
+			<crud>
+				<create>{call udsp_CreateNabavkaLijeka(?,?,?,?,?,?,?,?)}</create>
+				<retrieve>{call udsp_RetrieveNabavkaLijeka(?)}</retrieve>
+				<update>{call udsp_UpdateNabavkaLijeka(?,?,?,?,?,?,?,?,?)}</update>
+				<delete>{call udsp_DeleteNabavkaLijeka(?,?)}</delete>
+			</crud>
+		</table>
+		<table code="Stavka nabavke od poslovnog saradnika" name="Stavka nabavke od poslovnog saradnika" admin="false" central="true" poslovnica="false" apotekar="false">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" ai="true"/>
+			<column code="Identifikator lijeka" group="0" name="Lijek" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Identifikator lijeka" refTable="Lijek poslovnog saradnika" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Lijek</reftable>
+			</column>
+			<column code="Identifikator nabavke lijeka" group="0" name="Nabavka" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Identifikator" refTable="Nabavka lijeka" />
+				<refcolumn>Identifikator</refcolumn>
+				<reftable>Nabavka lijeka</reftable>
+			</column>
+			<column code="Poslovni saradnik" group="0" name="Poslovni saradnik" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Poslovni saradnik" refTable="Lijek poslovnog saradnika" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Poslovni saradnik</reftable>
+			</column>
+			<column code="Kolicina nabavljenog lijeka" group="0" name="Kolicina nabavljenog lijeka" nullable="false" primary="false" foreign="false" size="" type="int" />
+			<column code="Ukupan iznos" group="0" name="Ukupan iznos" nullable="true" primary="false" foreign="true" size="" type="float" />
+			<crud>
+				<create>{call udsp_CreateStavkaNabavkeOdPoslovnogSaradnika(?,?,?,?,?,?)}</create>
+				<retrieve>{call udsp_RetrieveStavkaNabavkeOdPoslovnogSaradnika()}</retrieve>
+					<update>{call udsp_UpdateStavkaNabavkeOdPoslovnogSaradnika(?,?,?,?,?,?,?)}</update>
+				<delete>{call udsp_DeleteStavkaNabavkeOdPoslovnogSaradnika(?,?)}</delete>
+			</crud>
+		</table>
+	</package>
+	
+	<package name="Izvještaji" accessLevel="3 4">
+		<package name="Šifarnici">
+				<table code="Tip izvještaja" name="Tip izvještaja" admin="false" central="false" poslovnica="false" apotekar="false">
+					<groups>
+						<group id="0" name="Ime grupe" />
+					</groups>
+					<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" ai="true"/>
+					<column code="Naziv" group="0" name="Naziv" nullable="false" primary="false" foreign="false" size="30" type="varchar(30)" />
+					<column code="Opis" group="0" name="Opis" nullable="true" primary="false" foreign="false" size="100" type="varchar(100)" />
+					<crud>
+						<create>{call udsp_CreateTipIzvjestaja(?,?,?)}</create>
+					<retrieve>{call udsp_RetrieveTipIzvjestaja()}</retrieve>
+					<update> {call udsp_UpdateTipIzvjestaja(?,?,?,?)}</update>
+					<delete>{call udsp_DeleteTipIzvjestaja(?,?)}</delete>
+					</crud>
+				</table>			
+		</package>
+		<table code="Izvještaj" name="Izvještaj" admin="false" central="true" poslovnica="true" apotekar="false">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" ai="true"/>
+			<column code="Identifikator tipa izvjestaja" group="0" name="Identifikator tipa izvjestaja" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Identifikator" refTable="Tip izvještaja" />
+			</column>
+			<column code="Oznaka drzave" group="0" name="Oznaka drzave" nullable="false" primary="false" foreign="false" size="3" type="char(3)">
+				<references refColumn="Oznaka drzave" refTable="Registar zaposlenih" />
+			</column>
+			<column code="Poslovni sistem" group="0" name="Poslovni sistem" nullable="false" primary="false" foreign="false" size="" type="bigint">
+				<references refColumn="Poslovni sistem" refTable="Registar zaposlenih" />
+			</column>
+			<column code="Rb evidencije kreatora izvjestaja" group="0" name="Kreator izvještaja" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Redni broj evidencije" refTable="Registar zaposlenih" />
+			</column>
+			<column code="Naziv" group="0" name="Naziv" nullable="false" primary="false" foreign="false" size="30" type="varchar(30)" />
+			<column code="Opis" group="0" name="Opis" nullable="true" primary="false" foreign="false" size="100" type="varchar(100)" />
+			<column code="Datum kreiranja" group="0" name="Datum kreiranja" nullable="false" primary="false" foreign="false" size="" type="datetime" />
+			<crud>
+				<create>{call udsp_CreateIzvjestaj(?,?,?,?,?,?)}</create>
+				<retrieve>{call udsp_RetrieveIzvjestaj()}</retrieve>
+				<update />
+				<delete />
+			</crud>
+		</table>
+	</package>
+	
+	<package name="Poslovni partneri i saradnici"  accessLevel="4">
+		<package name="Šifarnici">
+			<table code="Tip poslovnog saradnika" name="Tip poslovnog saradnika" admin="false" central="false" poslovnica="false" apotekar="false">
+				<groups>
+					<group id="0" name="Ime grupe" />
+				</groups>
+				<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" />
+				<column code="Naziv" group="0" name="Naziv" nullable="false" primary="false" foreign="false" size="50" type="varchar(50)" />
+				<column code="Opis" group="0" name="Opis" nullable="true" primary="false" foreign="false" size="150" type="varchar(150)" />
+				<crud>
+					<create>{call udsp_CreateTipPoslovnogSaradnika(?,?,?,?)}</create>
+					<retrieve>{call udsp_RetrieveTipPoslovnogSaradnika()}</retrieve>
+					<update >{call udsp_UpdateTipPoslovnogSaradnika(?,?,?,?)}</update>
+					<delete>{call udsp_DeleteTipPoslovnogSaradnika(?,?)}</delete>
+				</crud>
+			</table>
+		</package>
+		<table code="Poslovni saradnik" name="Poslovni saradnik" admin="false" central="true" poslovnica="false" apotekar="false">
+			<groups>
+				<group id="0" name="Ime grupe" />
+			</groups>
+			<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" ai="true"/>
+			<column code="Identifikator tipa saradnika" group="0" name="Tip saradnika" nullable="false" primary="false" foreign="false" size="" type="int">
+				<references refColumn="Identifikator" refTable="Tip poslovnog saradnika" />
+				<refcolumn>Naziv</refcolumn>
+				<reftable>Tip poslovnog saradnika</reftable>
+			</column>
+			<column code="Naziv" group="0" name="Naziv" nullable="false" primary="false" foreign="false" size="100" type="varchar(100)" />
+			<column code="Adresa" group="0" name="Adresa" nullable="true" primary="false" foreign="false" size="150" type="varchar(150)" />
+			<column code="Telefon" group="0" name="Telefon" nullable="true" primary="false" foreign="false" size="20" type="varchar(20)" />
+			<column code="Email" group="0" name="Email" nullable="true" primary="false" foreign="false" size="50" type="varchar(50)" />
+			<column code="www" group="0" name="www" nullable="true" primary="false" foreign="false" size="100" type="varchar(100)" />
+			<column code="PIB" group="0" name="PIB" nullable="false" primary="false" foreign="false" size="11" type="char(11)" />
+			<crud>
+				<create>{call udsp_CreatePoslovniSaradnik(?,?,?,?,?,?,?,?)}</create>
+				<retrieve>{call udsp_RetrievePoslovniSaradnik()}</retrieve>
+				<update>{call udsp_UpdatePoslovniSaradnik(?,?,?,?,?,?,?,?,?)}</update>
+				<delete>{call udsp_DeletePoslovniSaradnik(?,?)}</delete>
+			</crud>
+		</table>
+	</package>
+	<package name="Ostali šifarnici" accessLevel="5">
+				<table code="Tip lijeka" name="Tip lijeka" admin="true" central="false" poslovnica="false" apotekar="false">
+				<groups>
+					<group id="0" name="Ime grupe" />
+				</groups>
+				<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" />
+				<column code="Naziv" group="0" name="Naziv" nullable="false" primary="false" foreign="false" size="50" type="varchar(50)" />
+				<column code="Opis" group="0" name="Opis" nullable="true" primary="false" foreign="false" size="150" type="varchar(150)" />
+				<crud>
+					<create>{call udsp_CreateTipLijeka(?,?,?,?)}</create>
+					<retrieve>{call udsp_RetrieveTipLijeka()}</retrieve>
+					<update>{call udsp_UpdateTipLijeka(?,?,?,?)}</update>
+					<delete>{call udsp_DeleteTipLijeka(?,?)}</delete>
+				</crud>
+			</table>
+				<table code="Oblik lijeka" name="Oblik lijeka" admin="true" central="false" poslovnica="false" apotekar="false">
+				<groups>
+					<group id="0" name="Ime grupe" />
+				</groups>
+				<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" />
+				<column code="Naziv" group="0" name="Naziv" nullable="false" primary="false" foreign="false" size="50" type="varchar(50)" />
+				<column code="Opis" group="0" name="Opis" nullable="true" primary="false" foreign="false" size="150" type="varchar(150)" />
+				<crud>
+					<create>{call udsp_CreateOblikLijeka(?,?,?,?)}</create>
+					<retrieve>{call udsp_RetrieveOblikLijeka()}</retrieve>
+					<update>{call udsp_UpdateOblikLijeka(?,?,?,?)}</update>
+					<delete>{call udsp_DeleteOblikLijeka(?,?)}</delete>
+				</crud>
+			</table>
+			<table code="Status nabavke lijeka" name="Status nabavke lijeka" admin="true" central="false" poslovnica="false" apotekar="false">
+				<groups>
+					<group id="0" name="Ime grupe" />
+				</groups>
+				<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" />
+				<column code="Naziv" group="0" name="Naziv" nullable="false" primary="false" foreign="false" size="50" type="varchar(50)" />
+				<column code="Opis" group="0" name="Opis" nullable="true" primary="false" foreign="false" size="150" type="varchar(150)" />
+				<crud>
+					<create>{call udsp_CreateStatusNabavkeLijeka(?,?,?,?)}</create>
+					<retrieve>{call udsp_RetrieveStatusNabavkeLijeka()}</retrieve>
+					<update>{call udsp_UpdateStatusNabavkeLijeka(?,?,?,?)}</update>
+					<delete>{call udsp_DeleteStatusNabavkeLijeka(?,?)}</delete>
+				</crud>
+			</table>
+			
+			<table code="Metoda placanja" name="Status prodaje" admin="true" central="false" poslovnica="false" apotekar="false">
+				<groups>
+					<group id="0" name="Ime grupe" />
+				</groups>
+				<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" />
+				<column code="Naziv" group="0" name="Naziv" nullable="false" primary="false" foreign="false" size="50" type="varchar(50)" />
+				<column code="Opis" group="0" name="Opis" nullable="true" primary="false" foreign="false" size="150" type="varchar(150)" />
+				<crud>
+					<create>{call udsp_CreateMetodaPlacanja(?,?,?,?)}</create>
+					<retrieve>{call udsp_RetrieveMetodaPlacanja()}</retrieve>
+					<update>{call udsp_UpdateMetodaPlacanja(?,?,?,?)}</update>
+					<delete> {call udsp_DeleteMetodaPlacanja(?,?)}</delete>
+				</crud>
+			</table>
+			<table code="Tip izvještaja" name="Tip izvještaja" admin="true" central="false" poslovnica="false" apotekar="false">
+				<groups>
+					<group id="0" name="Ime grupe" />
+				</groups>
+				<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" ai="true"/>
+				<column code="Naziv" group="0" name="Naziv" nullable="false" primary="false" foreign="false" size="30" type="varchar(30)" />
+				<column code="Opis" group="0" name="Opis" nullable="true" primary="false" foreign="false" size="100" type="varchar(100)" />
+				<crud>
+					<create>{call udsp_CreateTipIzvjestaja(?,?,?)}</create>
+					<retrieve>{call udsp_RetrieveTipIzvjestaja()}</retrieve>
+					<update> {call udsp_UpdateTipIzvjestaja(?,?,?,?)}</update>
+					<delete>{call udsp_DeleteTipIzvjestaja(?,?)}</delete>
+				</crud>
+			</table>			
+			<table code="Tip poslovnog saradnika" name="Tip poslovnog saradnika" admin="true" central="false" poslovnica="false" apotekar="false">
+				<groups>
+					<group id="0" name="Ime grupe" />
+				</groups>
+				<column code="Identifikator" group="0" name="Identifikator" nullable="false" primary="true" foreign="false" size="" type="int" />
+				<column code="Naziv" group="0" name="Naziv" nullable="false" primary="false" foreign="false" size="50" type="varchar(50)" />
+				<column code="Opis" group="0" name="Opis" nullable="true" primary="false" foreign="false" size="150" type="varchar(150)" />
+				<crud>
+					<create>{call udsp_CreateTipPoslovnogSaradnika(?,?,?,?)}</create>
+					<retrieve>{call udsp_RetrieveTipPoslovnogSaradnika()}</retrieve>
+					<update >{call udsp_UpdateTipPoslovnogSaradnika(?,?,?,?)}</update>
+					<delete>{call udsp_DeleteTipPoslovnogSaradnika(?,?)}</delete>
+				</crud>
+			</table>
+			
+	</package>
+</database>

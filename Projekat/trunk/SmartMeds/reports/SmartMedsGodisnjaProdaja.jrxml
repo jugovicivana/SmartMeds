@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.3.final using JasperReports Library version 6.21.3-4a3078d20785ebe464f18037d738d12fc98c13cf  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="SmartMedsGodisnjaProdaja" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="ced95029-b569-4027-895c-af2843a4e088">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="SMDataAdapter.jrdax"/>
+	<style name="Title" fontName="Times New Roman" fontSize="50" isBold="true"/>
+	<style name="SubTitle" forecolor="#736343" fontName="Arial" fontSize="18"/>
+	<style name="Column header" forecolor="#666666" fontName="Arial" fontSize="12" isBold="true"/>
+	<style name="Detail" fontName="Arial" fontSize="12"/>
+	<style name="Row" mode="Transparent">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+			<style backcolor="#E6DAC3"/>
+		</conditionalStyle>
+	</style>
+	<queryString language="SQL">
+		<![CDATA[SELECT 
+    p.Identifikator, 
+    mp.Naziv AS "Status prodaje",
+    p.[Oznaka drzave],
+    ps.Naziv AS "Poslovni sistem", 
+    pss.Naziv AS "Poslovni saradnik",
+    CONCAT(z.Ime, ' ', z.Prezime) AS Prodavac,
+    p.[Datum i vrijeme prodaje],
+    p.[Ukupan iznos sa PDV],
+    p.[Ukupan iznos bez PDV],
+    oj.Naziv AS "Organizaciona jedinica"
+FROM 
+    Prodaja p
+JOIN 
+    [Metoda placanja] mp ON p.[Identifikator metode placanja] = mp.Identifikator
+LEFT JOIN 
+	[Poslovni saradnik] pss ON p.[Poslovni saradnik]=pss.Identifikator
+JOIN
+    [Poslovni sistem] ps ON p.[Poslovni sistem] = ps.[Identifikator]
+LEFT JOIN 
+    [Registar zaposlenih] z ON p.[Rb evidencije prodavca] = z.[Redni broj evidencije]
+LEFT JOIN 
+    [Raspored na radna mjesta] rnm ON z.[Redni broj evidencije] = rnm.Zaposleni
+LEFT JOIN 
+    [Organizaciona jedinica] oj ON rnm.[Organizaciona jedinica] = oj.Oznaka
+WHERE 
+    p.[Datum i vrijeme prodaje] >= DATEADD(YEAR, DATEDIFF(YEAR, 0, GETDATE()), 0)
+    AND p.[Datum i vrijeme prodaje] < DATEADD(YEAR, DATEDIFF(YEAR, 0, GETDATE()) + 1, 0)
+ORDER BY 
+    p.[Datum i vrijeme prodaje] DESC;]]>
+	</queryString>
+	<field name="Organizaciona jedinica" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Organizaciona jedinica"/>
+		<property name="com.jaspersoft.studio.field.label" value="Organizaciona jedinica"/>
+	</field>
+	<field name="Identifikator" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="Identifikator"/>
+		<property name="com.jaspersoft.studio.field.label" value="Identifikator"/>
+	</field>
+	<field name="Prodavac" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Prodavac"/>
+		<property name="com.jaspersoft.studio.field.label" value="Prodavac"/>
+	</field>
+	<field name="Status prodaje" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Status prodaje"/>
+		<property name="com.jaspersoft.studio.field.label" value="Status prodaje"/>
+	</field>
+	<field name="Poslovni saradnik" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Poslovni saradnik"/>
+		<property name="com.jaspersoft.studio.field.label" value="Poslovni saradnik"/>
+	</field>
+	<field name="Datum i vrijeme prodaje" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="Datum i vrijeme prodaje"/>
+		<property name="com.jaspersoft.studio.field.label" value="Datum i vrijeme prodaje"/>
+	</field>
+	<field name="Ukupan iznos bez PDV" class="java.lang.Double">
+		<property name="com.jaspersoft.studio.field.name" value="Ukupan iznos bez PDV"/>
+		<property name="com.jaspersoft.studio.field.label" value="Ukupan iznos bez PDV"/>
+	</field>
+	<field name="Ukupan iznos sa PDV" class="java.lang.Double">
+		<property name="com.jaspersoft.studio.field.name" value="Ukupan iznos sa PDV"/>
+		<property name="com.jaspersoft.studio.field.label" value="Ukupan iznos sa PDV"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="105" splitType="Stretch">
+			<staticText>
+				<reportElement style="Title" x="170" y="0" width="263" height="62" forecolor="#3A7848" uuid="1a652692-054a-40f3-ade5-68d8da36626d"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[SmartMeds]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="SubTitle" x="219" y="62" width="196" height="22" uuid="88d4231e-f014-4b0d-b871-1737ba63a1ae"/>
+				<textElement>
+					<font fontName="Times New Roman"/>
+				</textElement>
+				<text><![CDATA[Godišnja prodaja]]></text>
+			</staticText>
+			<image>
+				<reportElement x="8" y="5" width="85" height="80" uuid="c892c043-b61b-4e58-aed0-52384c03d1e2"/>
+				<imageExpression><![CDATA["reportimages/logo.png"]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="40" splitType="Stretch">
+			<staticText>
+				<reportElement style="Column header" x="0" y="0" width="90" height="29" forecolor="#736343" uuid="b0e34cfe-141a-4e73-bda6-a034505497a7">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c19bcadf-6937-4509-b990-e6b7c2706fb4"/>
+				</reportElement>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[Organizaciona jedinica]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="95" y="0" width="30" height="15" forecolor="#736343" uuid="68daefbb-8d43-419f-af83-1ef20d5072d9">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1cd2b275-419c-4f7e-a210-41710ba00d90"/>
+				</reportElement>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[ID]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="133" y="0" width="57" height="29" forecolor="#736343" uuid="d7aa831a-4d7f-4573-8f7d-70918ccc0b50">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="70ca12c7-0016-48c1-8133-1effaac03f04"/>
+				</reportElement>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[Prodavac]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="207" y="0" width="69" height="29" forecolor="#736343" uuid="f1aaf212-e3fb-456f-82e9-a107b549f589">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c5c542bf-30da-4bfb-8f08-65a27ef3b106"/>
+				</reportElement>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[Status prodaje]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="276" y="0" width="69" height="29" forecolor="#736343" uuid="ab12f58b-0cd3-4082-bcd5-3bd17d6ef585">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2485dd0c-df42-4ce4-84ec-053421007fdc"/>
+				</reportElement>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[Poslovni saradnik]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="345" y="0" width="55" height="40" forecolor="#736343" uuid="d3acf68f-62f0-4126-afd7-d78b6c568240">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="50cf45c8-509d-436d-b34a-a93e3d17e7f8"/>
+				</reportElement>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[Datum i vrijeme prodaje]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="414" y="0" width="69" height="29" forecolor="#736343" uuid="5470e632-8858-448d-a4c4-d61f6e481e25">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5cefc3ed-9d34-4faa-922a-cf31e2781322"/>
+				</reportElement>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[Ukupan iznos bez PDV]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="483" y="0" width="72" height="29" forecolor="#736343" uuid="2a6b498d-9c43-49ec-b6aa-35132097f95e">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2e3b585e-fc68-476b-ab88-d4b1852fa415"/>
+				</reportElement>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[Ukupan iznos sa PDV]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="51" splitType="Stretch">
+			<frame>
+				<reportElement style="Row" mode="Opaque" x="0" y="-4" width="555" height="8" uuid="a98495d8-3c8d-4fa0-81f5-30c3efc2f766"/>
+				<textField textAdjust="StretchHeight">
+					<reportElement style="Detail" x="0" y="21" width="90" height="15" uuid="ec81443b-4fe5-4be2-981a-a66a2bfd711e">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c19bcadf-6937-4509-b990-e6b7c2706fb4"/>
+					</reportElement>
+					<textFieldExpression><![CDATA[$F{Organizaciona jedinica}]]></textFieldExpression>
+				</textField>
+				<textField textAdjust="StretchHeight">
+					<reportElement style="Detail" x="95" y="21" width="30" height="15" uuid="7f63f36a-ef19-4c49-802b-7e3302d93a1a">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1cd2b275-419c-4f7e-a210-41710ba00d90"/>
+					</reportElement>
+					<textFieldExpression><![CDATA[$F{Identifikator}]]></textFieldExpression>
+				</textField>
+				<textField textAdjust="StretchHeight">
+					<reportElement style="Detail" x="134" y="21" width="56" height="15" uuid="1227828e-8f91-46ef-961b-39a87cd2a719">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="70ca12c7-0016-48c1-8133-1effaac03f04"/>
+					</reportElement>
+					<textFieldExpression><![CDATA[$F{Prodavac}]]></textFieldExpression>
+				</textField>
+				<textField textAdjust="StretchHeight">
+					<reportElement style="Detail" x="206" y="21" width="69" height="15" uuid="4d1e739e-4b2e-4277-bbaf-d4e9cfa6eef0">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c5c542bf-30da-4bfb-8f08-65a27ef3b106"/>
+					</reportElement>
+					<textFieldExpression><![CDATA[$F{Status prodaje}]]></textFieldExpression>
+				</textField>
+				<textField textAdjust="StretchHeight">
+					<reportElement style="Detail" x="276" y="21" width="69" height="15" uuid="aa0584fe-ce22-4b87-897c-6f58907ad6e9">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2485dd0c-df42-4ce4-84ec-053421007fdc"/>
+					</reportElement>
+					<textFieldExpression><![CDATA[$F{Poslovni saradnik} == null ? "" : $F{Poslovni saradnik}]]></textFieldExpression>
+				</textField>
+				<textField textAdjust="StretchHeight">
+					<reportElement style="Detail" x="345" y="21" width="69" height="15" uuid="d04315c9-f356-410c-a080-5832e1ff64ab">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="50cf45c8-509d-436d-b34a-a93e3d17e7f8"/>
+					</reportElement>
+					<textFieldExpression><![CDATA[new java.text.SimpleDateFormat("dd.MM.yyyy. HH:mm:ss").format($F{Datum i vrijeme prodaje})]]></textFieldExpression>
+				</textField>
+				<textField textAdjust="StretchHeight">
+					<reportElement style="Detail" x="414" y="21" width="69" height="15" uuid="00562eb5-8a5c-4535-b93d-37cdf3a32ea3">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5cefc3ed-9d34-4faa-922a-cf31e2781322"/>
+					</reportElement>
+					<textFieldExpression><![CDATA[new java.text.DecimalFormat("###,##0.00").format($F{Ukupan iznos bez PDV})]]></textFieldExpression>
+				</textField>
+				<textField textAdjust="StretchHeight">
+					<reportElement style="Detail" x="483" y="21" width="69" height="15" uuid="9f03b7de-6ddf-4008-b020-e98ec3f6502e">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2e3b585e-fc68-476b-ab88-d4b1852fa415"/>
+					</reportElement>
+					<textFieldExpression><![CDATA[new java.text.DecimalFormat("###,##0.00").format($F{Ukupan iznos sa PDV})]]></textFieldExpression>
+				</textField>
+				<line>
+					<reportElement positionType="FixRelativeToBottom" x="0" y="7" width="555" height="1" uuid="1a61a836-d137-48b1-ad67-6ff64600bf93"/>
+					<graphicElement>
+						<pen lineWidth="0.5" lineColor="#999999"/>
+					</graphicElement>
+				</line>
+			</frame>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch">
+			<line>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="10" width="555" height="1" uuid="fa45a887-615a-4d84-a2d7-8a2219671b3c"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineColor="#999999"/>
+				</graphicElement>
+			</line>
+		</band>
+	</columnFooter>
+	<pageFooter>
+		<band height="25" splitType="Stretch">
+			<frame>
+				<reportElement mode="Opaque" x="-21" y="1" width="597" height="24" forecolor="#9EE391" backcolor="#F2EBDF" uuid="183682bc-d976-4756-83e0-6625a3f98ed1"/>
+				<textField evaluationTime="Report">
+					<reportElement style="Column header" x="533" y="0" width="40" height="20" forecolor="#736343" uuid="0193f9b3-1559-491a-8580-b6988863b6a1"/>
+					<textElement verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement style="Column header" x="453" y="0" width="80" height="20" forecolor="#736343" uuid="d00b105e-494b-418b-8ac9-8b1b4824f4f0"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{PAGE_NUMBER}+" / "]]></textFieldExpression>
+				</textField>
+				<textField pattern="EEEEE dd MMMMM yyyy">
+					<reportElement style="Column header" x="22" y="1" width="197" height="20" forecolor="#736343" uuid="0616f3fe-0354-456f-8911-ec30ec51a5ae"/>
+					<textElement verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[new java.text.SimpleDateFormat("dd.MM.yyyy. HH:mm:ss").format(new java.util.Date())]]></textFieldExpression>
+				</textField>
+			</frame>
+		</band>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>
